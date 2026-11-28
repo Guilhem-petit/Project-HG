@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Parcours utilisateur du site</title>
+<style>
+:root{--paper:#0b0c0e;--paper-2:#15171b;--ink:#f5f5f2;--muted:#b4b8bf;--soft:#9a9fa8;--rule:rgba(245,245,242,0.12);--rule-solid:#2a2e36;--accent:#ff5a1f;--accent-tint:rgba(255,90,31,0.10);--ink-strong:#0b0c0e;
+--sans:'Helvetica Neue', Arial, system-ui, sans-serif;--mono:ui-monospace, Menlo, Consolas, monospace}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--paper);color:var(--ink);font-family:var(--sans)}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.scroll{overflow-x:auto}
+svg{display:block;width:100%;min-width:1000px;height:auto}
+</style>
+</head>
+<body>
+<h1 class="sr-only">Parcours utilisateur</h1>
+<div class="scroll">
+<svg viewBox="0 0 1000 420" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="parcours-utilisateur-title parcours-utilisateur-desc">
+<title id="parcours-utilisateur-title">Parcours utilisateur du site</title>
+<desc id="parcours-utilisateur-desc">Le visiteur passe de l'accueil au QCM de dix questions, obtient un profil parmi quatre, puis achète un guide ou réserve un coaching Explosivité par le contact, avec deux branches secondaires vers la page Sports et la Morpho-anatomie.</desc>
+<defs>
+<marker id="arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#b4b8bf"/></marker>
+<marker id="arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#ff5a1f"/></marker>
+</defs>
+<rect width="100%" height="100%" fill="#0b0c0e"/>
+<path d="M160,196 H200" fill="none" stroke="#ff5a1f" stroke-width="1.5" marker-end="url(#arrow-accent)"/>
+<path d="M380,196 H420" fill="none" stroke="#ff5a1f" stroke-width="1.5" marker-end="url(#arrow-accent)"/>
+<path d="M600,184 H632 Q640,184 640,176 V88 Q640,80 648,80 H680" fill="none" stroke="#ff5a1f" stroke-width="1.5" marker-end="url(#arrow-accent)"/>
+<path d="M600,208 H632 Q640,208 640,216 V304 Q640,312 648,312 H680" fill="none" stroke="#ff5a1f" stroke-width="1.5" marker-end="url(#arrow-accent)"/>
+<path d="M840,80 H880" fill="none" stroke="#ff5a1f" stroke-width="1.5" marker-end="url(#arrow-accent)"/>
+<path d="M840,312 H880" fill="none" stroke="#ff5a1f" stroke-width="1.5" marker-end="url(#arrow-accent)"/>
+<path d="M90,164 V112" fill="none" stroke="#b4b8bf" stroke-width="1.2" stroke-dasharray="5,4" marker-end="url(#arrow)"/>
+<path d="M90,228 V280" fill="none" stroke="#b4b8bf" stroke-width="1.2" stroke-dasharray="5,4" marker-end="url(#arrow)"/>
+<path d="M260,312 H320" fill="none" stroke="#b4b8bf" stroke-width="1.2" stroke-dasharray="5,4" marker-end="url(#arrow)"/>
+<rect x="569" y="114" width="68" height="14" rx="2" fill="#0b0c0e"/>
+<text x="603" y="124.2" fill="#ff5a1f" font-size="9" font-family="ui-monospace, Menlo, Consolas, monospace" text-anchor="middle" letter-spacing="0.08em">CTA GUIDE</text>
+<rect x="549" y="256" width="86" height="14" rx="2" fill="#0b0c0e"/>
+<text x="592" y="266.2" fill="#ff5a1f" font-size="9" font-family="ui-monospace, Menlo, Consolas, monospace" text-anchor="middle" letter-spacing="0.08em">CTA COACHING</text>
+<rect x="98" y="132" width="34" height="14" rx="2" fill="#0b0c0e"/>
+<text x="115" y="142.2" fill="#b4b8bf" font-size="9" font-family="ui-monospace, Menlo, Consolas, monospace" text-anchor="middle" letter-spacing="0.08em">MENU</text>
+<rect x="20" y="164" width="140" height="64" rx="6" fill="#0b0c0e"/>
+<rect x="20" y="164" width="140" height="64" rx="6" fill="#15171b" stroke="#f5f5f2" stroke-width="1"/>
+<text x="90.0" y="185.0" fill="#f5f5f2" font-size="13" font-weight="700" font-family="'Helvetica Neue', Arial, system-ui, sans-serif" text-anchor="middle">Accueil</text>
+<text x="90.0" y="199.0" fill="#b4b8bf" font-size="9" font-family="ui-monospace, Menlo, Consolas, monospace" text-anchor="middle">hero + bouton CTA</text>
+<text x="90.0" y="214.0" fill="#b4b8bf" font-size="9" font-family="ui-monospace, Menlo, Consolas, monospace" text-anchor="middle">« Trouve ton profil »</text>
+<rect x="200" y="164" width="180" height="64" rx="6" fill="#0b0c0e"/>
+<rect x="200" y="164" width="180" height="64" rx="6" fill="#15171b" stroke="#f5f5f2" stroke-width="1"/>
+<text x="290.0" y="185.0" fill="#f5f5f2" font-size="13" font-weight="700" font-family="'Helvetica Neue', Arial, system-ui, sans-serif" text-anchor="middle">QCM</text>
+<text x="290.0" y="199.0" fill="#b4b8bf" font-size="9" font-family="ui-monospace, Menlo, Consolas, monospace" text-anchor="middle">10 questions</text>
+<text x="290.0" y="214.0" fill="#b4b8bf" font-size="9" font-family="ui-monospace, Menlo, Consolas, monospace" text-anchor="middle">progression · retour</text>
+<rect x="420" y="164" width="180" height="64" rx="6" fill="#0b0c0e"/>
+<rect x="420" y="164" width="180" height="64" rx="6" fill="rgba(255,90,31,0.10)" stroke="#ff5a1f" stroke-width="1"/>
+<text x="510.0" y="185.0" fill="#f5f5f2" font-size="13" font-weight="700" font-family="'Helvetica Neue', Arial, system-ui, sans-serif" text-anchor="middle">Résultat du QCM</text>
+<text x="510.0" y="199.0" fill="#b4b8bf" font-size="9" font-family="ui-monospace, Menlo, Consolas, monospace" text-anchor="middle">Hybride · Mobilité</text>
+<text x="510.0" y="214.0" fill="#b4b8bf" font-size="9" font-family="ui-monospace, Menlo, Consolas, monospace" text-anchor="middle">Force · Endurance</text>
+<rect x="680" y="48" width="160" height="64" rx="6" fill="#0b0c0e"/>
+<rect x="680" y="48" width="160" height="64" rx="6" fill="#15171b" stroke="#f5f5f2" stroke-width="1"/>
+<text x="760.0" y="69.0" fill="#f5f5f2" font-size="13" font-weight="700" font-family="'Helvetica Neue', Arial, system-ui, sans-serif" text-anchor="middle">Guides</text>
+<text x="760.0" y="83.0" fill="#b4b8bf" font-size="9" font-family="ui-monospace, Menlo, Consolas, monospace" text-anchor="middle">guides.html</text>
+<text x="760.0" y="98.0" fill="#b4b8bf" font-size="9" font-family="ui-monospace, Menlo, Consolas, monospace" text-anchor="middle">Sèche · Prise de masse</text>
+<rect x="880" y="48" width="100" height="64" rx="6" fill="#0b0c0e"/>
+<rect x="880" y="48" width="100" height="64" rx="6" fill="rgba(245,245,242,0.03)" stroke="rgba(245,245,242,0.30)" stroke-width="1"/>
+<text x="930.0" y="76.5" fill="#f5f5f2" font-size="13" font-weight="700" font-family="'Helvetica Neue', Arial, system-ui, sans-serif" text-anchor="middle">Achat</text>
+<text x="930.0" y="90.5" fill="#b4b8bf" font-size="9" font-family="ui-monospace, Menlo, Consolas, monospace" text-anchor="middle">lien d'achat</text>
+<rect x="680" y="280" width="160" height="64" rx="6" fill="#0b0c0e"/>
+<rect x="680" y="280" width="160" height="64" rx="6" fill="#15171b" stroke="#f5f5f2" stroke-width="1"/>
+<text x="760.0" y="301.0" fill="#f5f5f2" font-size="13" font-weight="700" font-family="'Helvetica Neue', Arial, system-ui, sans-serif" text-anchor="middle">Explosivité</text>
+<text x="760.0" y="315.0" fill="#b4b8bf" font-size="9" font-family="ui-monospace, Menlo, Consolas, monospace" text-anchor="middle">explosivite.html</text>
+<text x="760.0" y="330.0" fill="#b4b8bf" font-size="9" font-family="ui-monospace, Menlo, Consolas, monospace" text-anchor="middle">salle et hors salle</text>
+<rect x="880" y="280" width="100" height="64" rx="6" fill="#0b0c0e"/>
+<rect x="880" y="280" width="100" height="64" rx="6" fill="rgba(245,245,242,0.03)" stroke="rgba(245,245,242,0.30)" stroke-width="1"/>
+<text x="930.0" y="308.5" fill="#f5f5f2" font-size="13" font-weight="700" font-family="'Helvetica Neue', Arial, system-ui, sans-serif" text-anchor="middle">Contact</text>
+<text x="930.0" y="322.5" fill="#b4b8bf" font-size="9" font-family="ui-monospace, Menlo, Consolas, monospace" text-anchor="middle">réservation</text>
+<rect x="20" y="48" width="180" height="64" rx="6" fill="#0b0c0e"/>
+<rect x="20" y="48" width="180" height="64" rx="6" fill="rgba(245,245,242,0.02)" stroke="rgba(245,245,242,0.34)" stroke-width="1" stroke-dasharray="4,3"/>
+<text x="110.0" y="69.0" fill="#f5f5f2" font-size="13" font-weight="700" font-family="'Helvetica Neue', Arial, system-ui, sans-serif" text-anchor="middle">Morpho-anatomie</text>
+<text x="110.0" y="83.0" fill="#b4b8bf" font-size="9" font-family="ui-monospace, Menlo, Consolas, monospace" text-anchor="middle">morpho.html</text>
+<text x="110.0" y="98.0" fill="#b4b8bf" font-size="9" font-family="ui-monospace, Menlo, Consolas, monospace" text-anchor="middle">variantes selon morphologie</text>
+<rect x="20" y="280" width="240" height="64" rx="6" fill="#0b0c0e"/>
+<rect x="20" y="280" width="240" height="64" rx="6" fill="rgba(245,245,242,0.02)" stroke="rgba(245,245,242,0.34)" stroke-width="1" stroke-dasharray="4,3"/>
+<text x="140.0" y="301.0" fill="#f5f5f2" font-size="13" font-weight="700" font-family="'Helvetica Neue', Arial, system-ui, sans-serif" text-anchor="middle">Bandeau sport</text>
+<text x="140.0" y="315.0" fill="#b4b8bf" font-size="9" font-family="ui-monospace, Menlo, Consolas, monospace" text-anchor="middle">sur toutes les pages</text>
+<text x="140.0" y="330.0" fill="#b4b8bf" font-size="9" font-family="ui-monospace, Menlo, Consolas, monospace" text-anchor="middle">« Adapte ton entraînement à ton sport »</text>
+<rect x="320" y="280" width="180" height="64" rx="6" fill="#0b0c0e"/>
+<rect x="320" y="280" width="180" height="64" rx="6" fill="rgba(245,245,242,0.02)" stroke="rgba(245,245,242,0.34)" stroke-width="1" stroke-dasharray="4,3"/>
+<text x="410.0" y="301.0" fill="#f5f5f2" font-size="13" font-weight="700" font-family="'Helvetica Neue', Arial, system-ui, sans-serif" text-anchor="middle">Page Sports</text>
+<text x="410.0" y="315.0" fill="#b4b8bf" font-size="9" font-family="ui-monospace, Menlo, Consolas, monospace" text-anchor="middle">sports.html</text>
+<text x="410.0" y="330.0" fill="#b4b8bf" font-size="9" font-family="ui-monospace, Menlo, Consolas, monospace" text-anchor="middle">semaine type par sport</text>
+<line x1="20" y1="388" x2="980" y2="388" stroke="rgba(245,245,242,0.12)" stroke-width="0.8"/>
+<text x="20" y="405" fill="#b4b8bf" font-size="8.5" font-family="ui-monospace, Menlo, Consolas, monospace" text-anchor="start" letter-spacing="0.18em">LÉGENDE</text>
+<rect x="20" y="407" width="16" height="10" rx="2" fill="rgba(255,90,31,0.10)" stroke="#ff5a1f" stroke-width="1"/>
+<text x="42" y="415.5" fill="#b4b8bf" font-size="10" font-family="'Helvetica Neue', Arial, system-ui, sans-serif" text-anchor="start">Résultat du QCM</text>
+<rect x="170" y="407" width="16" height="10" rx="2" fill="#15171b" stroke="#f5f5f2" stroke-width="1"/>
+<text x="192" y="415.5" fill="#b4b8bf" font-size="10" font-family="'Helvetica Neue', Arial, system-ui, sans-serif" text-anchor="start">Étape</text>
+<rect x="240" y="407" width="16" height="10" rx="2" fill="rgba(245,245,242,0.03)" stroke="rgba(245,245,242,0.30)" stroke-width="1"/>
+<text x="262" y="415.5" fill="#b4b8bf" font-size="10" font-family="'Helvetica Neue', Arial, system-ui, sans-serif" text-anchor="start">Fin de parcours</text>
+<rect x="370" y="407" width="16" height="10" rx="2" fill="rgba(245,245,242,0.02)" stroke="rgba(245,245,242,0.34)" stroke-width="1" stroke-dasharray="4,3"/>
+<text x="392" y="415.5" fill="#b4b8bf" font-size="10" font-family="'Helvetica Neue', Arial, system-ui, sans-serif" text-anchor="start">Branche secondaire</text>
+<line x1="520" y1="412" x2="548" y2="412" stroke="#ff5a1f" stroke-width="1.2" marker-end="url(#arrow-accent)"/>
+<text x="556" y="415.5" fill="#b4b8bf" font-size="10" font-family="'Helvetica Neue', Arial, system-ui, sans-serif" text-anchor="start">Parcours principal</text>
+<line x1="690" y1="412" x2="718" y2="412" stroke="#b4b8bf" stroke-width="1.2" stroke-dasharray="5,4" marker-end="url(#arrow)"/>
+<text x="726" y="415.5" fill="#b4b8bf" font-size="10" font-family="'Helvetica Neue', Arial, system-ui, sans-serif" text-anchor="start">Parcours secondaire</text>
+
+</svg>
+</div>
+</body>
+</html>

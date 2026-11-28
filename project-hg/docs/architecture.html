@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Architecture du site Projet HG</title>
+<style>
+:root{--paper:#0b0c0e;--paper-2:#15171b;--ink:#f5f5f2;--muted:#b4b8bf;--soft:#9a9fa8;--rule:rgba(245,245,242,0.12);--rule-solid:#2a2e36;--accent:#ff5a1f;--accent-tint:rgba(255,90,31,0.10);--ink-strong:#0b0c0e;
+--sans:'Helvetica Neue', Arial, system-ui, sans-serif;--mono:ui-monospace, Menlo, Consolas, monospace}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--paper);color:var(--ink);font-family:var(--sans)}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.scroll{overflow-x:auto}
+svg{display:block;width:100%;min-width:1000px;height:auto}
+</style>
+</head>
+<body>
+<h1 class="sr-only">Architecture du site</h1>
+<div class="scroll">
+<svg viewBox="0 0 1000 420" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="architecture-title architecture-desc">
+<title id="architecture-title">Architecture du site Projet HG</title>
+<desc id="architecture-desc">Les sept pages du site partagent css/style.css et js/main.js, chaque fonctionnalité a son script et ses données, le QCM enregistre son résultat dans localStorage, et les outils internes restent séparés du site.</desc>
+<defs>
+<marker id="arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#b4b8bf"/></marker>
+<marker id="arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#ff5a1f"/></marker>
+</defs>
+<rect width="100%" height="100%" fill="#0b0c0e"/>
+<rect x="20" y="24" width="180" height="344" rx="8" fill="rgba(245,245,242,0.025)" stroke="rgba(245,245,242,0.20)" stroke-width="0.8"/>
+<rect x="32" y="17" width="82" height="14" rx="2" fill="#0b0c0e"/>
+<text x="40" y="27.5" fill="#9a9fa8" font-size="9" font-family="ui-monospace, Menlo, Consolas, monospace" letter-spacing="0.12em">PAGES HTML</text>
+<rect x="250" y="124" width="220" height="152" rx="8" fill="rgba(245,245,242,0.025)" stroke="rgba(245,245,242,0.20)" stroke-width="0.8"/>
+<rect x="262" y="117" width="168" height="14" rx="2" fill="#0b0c0e"/>
+<text x="270" y="127.5" fill="#9a9fa8" font-size="9" font-family="ui-monospace, Menlo, Consolas, monospace" letter-spacing="0.12em">PARTAGÉ PAR LES 7 PAGES</text>
+<rect x="800" y="124" width="180" height="244" rx="8" fill="rgba(245,245,242,0.025)" stroke="rgba(245,245,242,0.20)" stroke-width="0.8" stroke-dasharray="5,4"/>
+<rect x="812" y="117" width="115" height="14" rx="2" fill="#0b0c0e"/>
+<text x="820" y="127.5" fill="#9a9fa8" font-size="9" font-family="ui-monospace, Menlo, Consolas, monospace" letter-spacing="0.12em">OUTILS INTERNES</text>
+<path d="M200,200 H250" fill="none" stroke="#b4b8bf" stroke-width="1.2" marker-end="url(#arrow)"/>
+<path d="M200,56 H540" fill="none" stroke="#ff5a1f" stroke-width="1.5" marker-end="url(#arrow-accent)"/>
+<path d="M200,104 H540" fill="none" stroke="#b4b8bf" stroke-width="1.2" marker-end="url(#arrow)"/>
+<path d="M200,296 H540" fill="none" stroke="#b4b8bf" stroke-width="1.2" marker-end="url(#arrow)"/>
+<path d="M200,344 H540" fill="none" stroke="#b4b8bf" stroke-width="1.2" marker-end="url(#arrow)"/>
+<path d="M760,56 H830" fill="none" stroke="#ff5a1f" stroke-width="1.5" marker-end="url(#arrow-accent)"/>
+<rect x="764" y="33" width="62" height="14" rx="2" fill="#0b0c0e"/>
+<text x="795" y="43.2" fill="#ff5a1f" font-size="9" font-family="ui-monospace, Menlo, Consolas, monospace" text-anchor="middle" letter-spacing="0.08em">RÉSULTAT</text>
+<path d="M890,188 V228" fill="none" stroke="#b4b8bf" stroke-width="1.2" marker-end="url(#arrow)"/>
+<text x="36" y="59.5" fill="#f5f5f2" font-size="10" font-family="ui-monospace, Menlo, Consolas, monospace" text-anchor="start">pages/quiz.html</text>
+<text x="36" y="107.5" fill="#f5f5f2" font-size="10" font-family="ui-monospace, Menlo, Consolas, monospace" text-anchor="start">pages/morpho.html</text>
+<text x="36" y="155.5" fill="#f5f5f2" font-size="10" font-family="ui-monospace, Menlo, Consolas, monospace" text-anchor="start">index.html</text>
+<text x="36" y="203.5" fill="#f5f5f2" font-size="10" font-family="ui-monospace, Menlo, Consolas, monospace" text-anchor="start">pages/guides.html</text>
+<text x="36" y="251.5" fill="#f5f5f2" font-size="10" font-family="ui-monospace, Menlo, Consolas, monospace" text-anchor="start">pages/explosivite.html</text>
+<text x="36" y="299.5" fill="#f5f5f2" font-size="10" font-family="ui-monospace, Menlo, Consolas, monospace" text-anchor="start">pages/sports.html</text>
+<text x="36" y="347.5" fill="#f5f5f2" font-size="10" font-family="ui-monospace, Menlo, Consolas, monospace" text-anchor="start">pages/contact.html</text>
+<rect x="260" y="132" width="200" height="40" rx="6" fill="#0b0c0e"/>
+<rect x="260" y="132" width="200" height="40" rx="6" fill="#15171b" stroke="#f5f5f2" stroke-width="1"/>
+<text x="360.0" y="148.5" fill="#f5f5f2" font-size="13" font-weight="700" font-family="'Helvetica Neue', Arial, system-ui, sans-serif" text-anchor="middle">css/style.css</text>
+<text x="360.0" y="162.5" fill="#b4b8bf" font-size="9" font-family="ui-monospace, Menlo, Consolas, monospace" text-anchor="middle">styles et thème partagés</text>
+<rect x="260" y="180" width="200" height="40" rx="6" fill="#0b0c0e"/>
+<rect x="260" y="180" width="200" height="40" rx="6" fill="#15171b" stroke="#f5f5f2" stroke-width="1"/>
+<text x="360.0" y="196.5" fill="#f5f5f2" font-size="13" font-weight="700" font-family="'Helvetica Neue', Arial, system-ui, sans-serif" text-anchor="middle">js/main.js</text>
+<text x="360.0" y="210.5" fill="#b4b8bf" font-size="9" font-family="ui-monospace, Menlo, Consolas, monospace" text-anchor="middle">navigation, bandeau, animations</text>
+<rect x="260" y="228" width="200" height="40" rx="6" fill="#0b0c0e"/>
+<rect x="260" y="228" width="200" height="40" rx="6" fill="rgba(245,245,242,0.05)" stroke="#b4b8bf" stroke-width="1"/>
+<text x="360.0" y="244.5" fill="#f5f5f2" font-size="13" font-weight="700" font-family="'Helvetica Neue', Arial, system-ui, sans-serif" text-anchor="middle">assets/img/</text>
+<text x="360.0" y="258.5" fill="#b4b8bf" font-size="9" font-family="ui-monospace, Menlo, Consolas, monospace" text-anchor="middle">visuels, couvertures, OG</text>
+<rect x="540" y="36" width="220" height="40" rx="6" fill="#0b0c0e"/>
+<rect x="540" y="36" width="220" height="40" rx="6" fill="rgba(255,90,31,0.10)" stroke="#ff5a1f" stroke-width="1"/>
+<text x="650.0" y="52.5" fill="#f5f5f2" font-size="13" font-weight="700" font-family="'Helvetica Neue', Arial, system-ui, sans-serif" text-anchor="middle">Quiz (QCM)</text>
+<text x="650.0" y="66.5" fill="#b4b8bf" font-size="9" font-family="ui-monospace, Menlo, Consolas, monospace" text-anchor="middle">quiz.js + data/quiz-data.js</text>
+<rect x="540" y="84" width="220" height="40" rx="6" fill="#0b0c0e"/>
+<rect x="540" y="84" width="220" height="40" rx="6" fill="#15171b" stroke="#f5f5f2" stroke-width="1"/>
+<text x="650.0" y="100.5" fill="#f5f5f2" font-size="13" font-weight="700" font-family="'Helvetica Neue', Arial, system-ui, sans-serif" text-anchor="middle">Morpho-anatomie</text>
+<text x="650.0" y="114.5" fill="#b4b8bf" font-size="9" font-family="ui-monospace, Menlo, Consolas, monospace" text-anchor="middle">morpho.js + data/morpho-data.js</text>
+<rect x="540" y="276" width="220" height="40" rx="6" fill="#0b0c0e"/>
+<rect x="540" y="276" width="220" height="40" rx="6" fill="#15171b" stroke="#f5f5f2" stroke-width="1"/>
+<text x="650.0" y="292.5" fill="#f5f5f2" font-size="13" font-weight="700" font-family="'Helvetica Neue', Arial, system-ui, sans-serif" text-anchor="middle">Adaptation au sport</text>
+<text x="650.0" y="306.5" fill="#b4b8bf" font-size="9" font-family="ui-monospace, Menlo, Consolas, monospace" text-anchor="middle">sports.js + data/sports-data.js</text>
+<rect x="540" y="324" width="220" height="40" rx="6" fill="#0b0c0e"/>
+<rect x="540" y="324" width="220" height="40" rx="6" fill="#15171b" stroke="#f5f5f2" stroke-width="1"/>
+<text x="650.0" y="340.5" fill="#f5f5f2" font-size="13" font-weight="700" font-family="'Helvetica Neue', Arial, system-ui, sans-serif" text-anchor="middle">Contact</text>
+<text x="650.0" y="354.5" fill="#b4b8bf" font-size="9" font-family="ui-monospace, Menlo, Consolas, monospace" text-anchor="middle">contact.js : validation du formulaire</text>
+<rect x="830" y="36" width="150" height="40" rx="6" fill="#0b0c0e"/>
+<rect x="830" y="36" width="150" height="40" rx="6" fill="rgba(245,245,242,0.05)" stroke="#b4b8bf" stroke-width="1"/>
+<text x="905.0" y="52.5" fill="#f5f5f2" font-size="13" font-weight="700" font-family="'Helvetica Neue', Arial, system-ui, sans-serif" text-anchor="middle">localStorage</text>
+<text x="905.0" y="66.5" fill="#b4b8bf" font-size="9" font-family="ui-monospace, Menlo, Consolas, monospace" text-anchor="middle">résultat du QCM</text>
+<rect x="816" y="148" width="148" height="40" rx="6" fill="#0b0c0e"/>
+<rect x="816" y="148" width="148" height="40" rx="6" fill="rgba(245,245,242,0.03)" stroke="rgba(245,245,242,0.30)" stroke-width="1"/>
+<text x="890.0" y="164.5" fill="#f5f5f2" font-size="13" font-weight="700" font-family="'Helvetica Neue', Arial, system-ui, sans-serif" text-anchor="middle">Hooks Claude Code</text>
+<text x="890.0" y="178.5" fill="#b4b8bf" font-size="9" font-family="ui-monospace, Menlo, Consolas, monospace" text-anchor="middle">hook.py</text>
+<rect x="816" y="228" width="148" height="40" rx="6" fill="#0b0c0e"/>
+<rect x="816" y="228" width="148" height="40" rx="6" fill="rgba(245,245,242,0.03)" stroke="rgba(245,245,242,0.30)" stroke-width="1"/>
+<text x="890.0" y="244.5" fill="#f5f5f2" font-size="13" font-weight="700" font-family="'Helvetica Neue', Arial, system-ui, sans-serif" text-anchor="middle">outils/dashboard</text>
+<text x="890.0" y="258.5" fill="#b4b8bf" font-size="9" font-family="ui-monospace, Menlo, Consolas, monospace" text-anchor="middle">activity.json</text>
+<rect x="816" y="308" width="148" height="40" rx="6" fill="#0b0c0e"/>
+<rect x="816" y="308" width="148" height="40" rx="6" fill="rgba(245,245,242,0.03)" stroke="rgba(245,245,242,0.30)" stroke-width="1"/>
+<text x="890.0" y="324.5" fill="#f5f5f2" font-size="13" font-weight="700" font-family="'Helvetica Neue', Arial, system-ui, sans-serif" text-anchor="middle">statusline.js</text>
+<text x="890.0" y="338.5" fill="#b4b8bf" font-size="9" font-family="ui-monospace, Menlo, Consolas, monospace" text-anchor="middle">.claude/ : jauge de tokens</text>
+<line x1="520" y1="178" x2="520" y2="226" stroke="#2a2e36" stroke-width="1.5"/>
+<text x="536" y="198" fill="#b4b8bf" font-size="12" font-family="'Helvetica Neue', Arial, system-ui, sans-serif" text-anchor="start" font-style="italic">Site 100 % statique :</text>
+<text x="536" y="216" fill="#b4b8bf" font-size="12" font-family="'Helvetica Neue', Arial, system-ui, sans-serif" text-anchor="start" font-style="italic">aucun framework, aucun CDN.</text>
+<line x1="20" y1="388" x2="980" y2="388" stroke="rgba(245,245,242,0.12)" stroke-width="0.8"/>
+<text x="20" y="405" fill="#b4b8bf" font-size="8.5" font-family="ui-monospace, Menlo, Consolas, monospace" text-anchor="start" letter-spacing="0.18em">LÉGENDE</text>
+<rect x="20" y="407" width="16" height="10" rx="2" fill="rgba(255,90,31,0.10)" stroke="#ff5a1f" stroke-width="1"/>
+<text x="42" y="415.5" fill="#b4b8bf" font-size="10" font-family="'Helvetica Neue', Arial, system-ui, sans-serif" text-anchor="start">Fonctionnalité centrale</text>
+<rect x="190" y="407" width="16" height="10" rx="2" fill="#15171b" stroke="#f5f5f2" stroke-width="1"/>
+<text x="212" y="415.5" fill="#b4b8bf" font-size="10" font-family="'Helvetica Neue', Arial, system-ui, sans-serif" text-anchor="start">Fichier du site</text>
+<rect x="300" y="407" width="16" height="10" rx="2" fill="rgba(245,245,242,0.05)" stroke="#b4b8bf" stroke-width="1"/>
+<text x="322" y="415.5" fill="#b4b8bf" font-size="10" font-family="'Helvetica Neue', Arial, system-ui, sans-serif" text-anchor="start">Stockage</text>
+<rect x="380" y="407" width="16" height="10" rx="2" fill="rgba(245,245,242,0.03)" stroke="rgba(245,245,242,0.30)" stroke-width="1"/>
+<text x="402" y="415.5" fill="#b4b8bf" font-size="10" font-family="'Helvetica Neue', Arial, system-ui, sans-serif" text-anchor="start">Outil interne</text>
+<rect x="480" y="407" width="16" height="10" rx="2" fill="rgba(245,245,242,0.025)" stroke="rgba(245,245,242,0.20)" stroke-width="0.8" stroke-dasharray="4,3"/>
+<text x="502" y="415.5" fill="#b4b8bf" font-size="10" font-family="'Helvetica Neue', Arial, system-ui, sans-serif" text-anchor="start">Dossier</text>
+<line x1="560" y1="412" x2="588" y2="412" stroke="#ff5a1f" stroke-width="1.2" marker-end="url(#arrow-accent)"/>
+<text x="596" y="415.5" fill="#b4b8bf" font-size="10" font-family="'Helvetica Neue', Arial, system-ui, sans-serif" text-anchor="start">Résultat enregistré</text>
+<line x1="720" y1="412" x2="748" y2="412" stroke="#b4b8bf" stroke-width="1.2" marker-end="url(#arrow)"/>
+<text x="756" y="415.5" fill="#b4b8bf" font-size="10" font-family="'Helvetica Neue', Arial, system-ui, sans-serif" text-anchor="start">Chargement</text>
+
+</svg>
+</div>
+</body>
+</html>

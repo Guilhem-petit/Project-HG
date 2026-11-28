@@ -1,16 +1,15 @@
 # État du projet HG
 
 **Dernière mise à jour : 28/11/2026**
-**Commit : `chore: outillage, agents, status line et tableau de bord`**
-Résumé : phase 0 terminée. Les skills de design, qualité, SEO et productivité sont installés dans
-`.claude/skills/`, les agents ont un modèle et un effort par défaut, la status line affiche la
-consommation de tokens, le tableau de bord est alimenté par les hooks, et un hook git impose la
-mise à jour de ce fichier à chaque commit.
+**Commit : `docs: découpage du travail et schémas`**
+Résumé : phase 1, étape 1 (chef-de-projet, niveau M). Le travail est découpé en 20 tâches
+ordonnées, et les trois schémas de `docs/` sont créés avec Diagram Design (architecture, parcours
+utilisateur, équipe d'agents), affichés dans le tableau de bord.
 
 ## Avancement global
 
-<!-- avancement: 8/24 -->
-`[████████░░░░░░░░░░░░░░░░] 33 %` (8 fonctionnalités terminées sur 24)
+<!-- avancement: 9/24 -->
+`[█████████░░░░░░░░░░░░░░░] 38 %` (9 fonctionnalités terminées sur 24)
 
 ## ✅ Fonctionnalités terminées
 
@@ -22,23 +21,46 @@ mise à jour de ce fichier à chaque commit.
 6. **Hook git pre-commit** : `.githooks/pre-commit` (activé par `git config core.hooksPath project-hg/.githooks`)
 7. **Rapport d'état et cahier des charges** : `ETAT_PROJET.md`, `CAHIER_DES_CHARGES.md`
 8. **AGENTS.md à jour** : outils par agent, grille, règles de commit
+9. **Schémas du projet** : `docs/architecture.html`, `docs/parcours-utilisateur.html`, `docs/equipe-agents.html` (générateur : `outils/schemas/generer.py`)
 
 ## 🚧 En cours
 
-- Phase 1, étape 1 : découpage du travail et schémas de `docs/` (chef-de-projet)
+- Étape 2 : contenu sportif `js/data/` (coach-expert, niveau L)
+- Étape 3 : `DESIGN.md`, `css/style.css`, visuels Canvas Design (designer-ui)
 
 ## ⏳ Reste à faire (par ordre de priorité)
 
-1. Schémas `docs/` : architecture, parcours utilisateur, équipe d'agents (chef-de-projet, Diagram Design)
-2. Contenu sportif dans `js/data/` : QCM, profils, sports, morpho (coach-expert)
-3. `DESIGN.md`, `css/style.css`, structure des pages, visuels Canvas Design (designer-ui)
-4. QCM « Quel athlète es-tu ? » `pages/quiz.html` (dev-frontend)
-5. Page « Adaptation à ton sport » `pages/sports.html` (dev-frontend)
-6. Accueil `index.html` (dev-frontend)
-7. Guides, Explosivité, Morpho-anatomie (dev-frontend)
-8. Contact / Réservation (dev-frontend)
-9. Textes, SEO Audit, AI SEO (seo-marketing)
-10. Audit et tests Playwright, corrections jusqu'à zéro bloquant (qa-testeur, dev-frontend)
+Étape 1 : cadrage (chef-de-projet)
+[ ] 1. Relire les trois schémas de `docs/` et les tenir à jour à chaque changement d'architecture — agent : chef-de-projet — niveau : S — fichier(s) : `docs/architecture.html`, `docs/parcours-utilisateur.html`, `docs/equipe-agents.html`
+
+Étape 2 : contenu sportif (coach-expert)
+[ ] 2. Questions et grille de score du QCM (10 questions, 4 profils, un profil garanti), descriptions des profils, programmes et guides recommandés — agent : coach-expert — niveau : L — fichier(s) : `js/data/quiz-data.js`
+[ ] 3. Contenu « Adaptation à ton sport » (qualités prioritaires, erreurs fréquentes, semaine type pour 8 sports) — agent : coach-expert — niveau : M — fichier(s) : `js/data/sports-data.js`
+[ ] 4. Contenu morpho-anatomie (explications et variantes pour squat, soulevé de terre, développé couché, tractions) — agent : coach-expert — niveau : M — fichier(s) : `js/data/morpho-data.js`
+[ ] 5. Contenu des guides Sèche et Prise de masse, de l'Explosivité (volets salle et hors salle) et de l'avertissement santé — agent : coach-expert — niveau : M — fichier(s) : `docs/contenu/`
+
+Étape 3 : design (designer-ui)
+[ ] 6. Design system : `DESIGN.md` (fusion UI UX Pro Max, base sportive, charte) et variables de `css/style.css` — agent : designer-ui — niveau : L — fichier(s) : `DESIGN.md`, `css/style.css`
+[ ] 7. Structure des pages (sections dans l'ordre) pour le QCM, Sports, Accueil, Guides, Explosivité, Morpho, Contact — agent : designer-ui — niveau : M — fichier(s) : `docs/structure-pages.md`
+[ ] 8. Visuels Canvas Design : couvertures des guides, visuels des 4 profils, image Open Graph — agent : designer-ui — niveau : M — fichier(s) : `assets/img/`
+
+Étape 4 : pages et code (dev-frontend)
+[ ] 9. Socle commun : navigation fixe avec burger accessible, bandeau « Adapte ton entraînement à ton sport », animations légères — agent : dev-frontend — niveau : M — fichier(s) : `js/main.js`, `css/style.css`
+[ ] 10. QCM « Quel athlète es-tu ? » : logique, barre de progression, retour, résultat, sauvegarde dans `localStorage` (try/catch) — agent : dev-frontend — niveau : L — fichier(s) : `pages/quiz.html`, `js/quiz.js`
+[ ] 11. Page « Adaptation à ton sport » avec choix du sport et semaine type — agent : dev-frontend — niveau : M — fichier(s) : `pages/sports.html`, `js/sports.js`
+[ ] 12. Accueil : hero, bouton « Trouve ton profil », 4 profils, bloc sport mis en avant, aperçu guides et coaching, FAQ, footer avec avertissement santé — agent : dev-frontend — niveau : M — fichier(s) : `index.html`
+[ ] 13. Page Guides (Sèche, Prise de masse, liens d'achat en placeholders) — agent : dev-frontend — niveau : M — fichier(s) : `pages/guides.html`
+[ ] 14. Page Coaching Explosivité (le « moment X », volets salle et hors salle, bouton de réservation) — agent : dev-frontend — niveau : M — fichier(s) : `pages/explosivite.html`
+[ ] 15. Page Morpho-anatomie avec l'outil interactif — agent : dev-frontend — niveau : M — fichier(s) : `pages/morpho.html`, `js/morpho.js`
+[ ] 16. Page Contact / Réservation avec validation côté client et message de confirmation — agent : dev-frontend — niveau : M — fichier(s) : `pages/contact.html`, `js/contact.js`
+
+Étape 5 : textes et référencement (seo-marketing)
+[ ] 17. Accroches, appels à l'action et textes de vente, relus avec antislop-copywriting — agent : seo-marketing — niveau : M — fichier(s) : `index.html`, `pages/*.html`
+[ ] 18. SEO : titles, meta descriptions, Open Graph, schema.org (Organization, FAQPage, Product, Service), `robots.txt`, `sitemap.xml`, `llms.txt`, rapports SEO Audit et AI SEO — agent : seo-marketing — niveau : M — fichier(s) : `index.html`, `pages/*.html`, `robots.txt`, `sitemap.xml`, `llms.txt`, `docs/seo/`
+
+Étape 6 : qualité (qa-testeur, puis dev-frontend)
+[ ] 19. Audit et tests Playwright (QCM, liens, formulaire, captures 375 / 768 / 1280 px), accessibilité, contrastes, anti-slop — agent : qa-testeur — niveau : M — fichier(s) : `docs/qa/`
+[ ] 20. Corrections des points bloquants, puis nouvel audit, jusqu'à zéro bloquant — agent : dev-frontend — niveau : M — fichier(s) : `index.html`, `pages/*.html`, `css/style.css`, `js/`
 
 ## 🐞 Bugs connus
 
@@ -72,8 +94,15 @@ mise à jour de ce fichier à chaque commit.
   `.claude/token-budget.json` selon ton usage réel.
 - **Tableau de bord** : il ne peut pas lire `~/.claude` depuis le navigateur ; la status line écrit
   donc un résumé dans `outils/dashboard/tokens.json`.
+- **Délégations** : les agents de `project-hg/.claude/agents/` ne sont pas chargés quand la session
+  Claude Code est ouverte à la racine du dépôt (au-dessus de `project-hg/`), et leurs hooks non plus.
+  Pendant cette construction, chaque agent a donc été lancé comme sous-agent généraliste avec sa fiche
+  de rôle, et chaque délégation a été inscrite dans le tableau de bord avec
+  `outils/dashboard/journal-manuel.sh` (même script que les hooks). Ouvre Claude Code dans
+  `project-hg/` pour que les agents et les hooks soient actifs.
 - **Agents** : modèle par défaut `sonnet` et effort `medium` pour les six agents ; la grille S/M/L
   ajuste chaque appel. Les agents ont reçu les outils `Bash` (pour les scripts des skills) et `Skill`.
+- **Diagram Design** : option (d) « tokens collés » pour la style guide gate, sans éditer les fichiers du skill. Skin sombre : paper `#0b0c0e`, paper-2 `#15171b`, ink `#f5f5f2`, muted `#b4b8bf`, soft `#9a9fa8`, accent orange `#ff5a1f` (1 à 2 éléments focaux par schéma). Polices système uniquement, aucune ressource externe (les `<link>` Google Fonts des modèles sont retirés).
 
 ## 🔁 Placeholders à remplacer
 

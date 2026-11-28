@@ -1,1 +1,33 @@
-{"taches": []}
+{
+  "taches": [
+    {
+      "id": "coach-1",
+      "agent": "coach-expert",
+      "tache": "Contenu sportif js/data",
+      "niveau": "L",
+      "modele": "opus",
+      "effort": "high",
+      "debut": "2026-11-28T11:01:11+00:00",
+      "fin": null,
+      "duree_ms": null,
+      "tokens": 0,
+      "statut": "actif",
+      "agent_id": null
+    },
+    {
+      "id": "chef-1",
+      "agent": "chef-de-projet",
+      "tache": "Découpage et schémas docs",
+      "niveau": "M",
+      "modele": "sonnet",
+      "effort": "medium",
+      "debut": "2026-11-28T11:01:11+00:00",
+      "fin": "2026-11-28T11:07:38+00:00",
+      "duree_ms": 387000,
+      "tokens": 145847,
+      "statut": "termine",
+      "agent_id": null
+    }
+  ],
+  "derniere_activite": "2026-11-28T11:07:38+00:00"
+}
