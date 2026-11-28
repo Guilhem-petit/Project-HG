@@ -54,7 +54,7 @@ l'entraînement à son sport.
 
 Référence unique : `DESIGN.md` (fusion du design system UI UX Pro Max, du DESIGN.md sportif
 choisi dans Awesome DESIGN.md et de la charte du projet).
-- Fond sombre, **une seule** couleur d'accent vive (orange).
+- **Fond blanc, texte noir, rendu sobre et épuré** (décision du propriétaire du 28/11/2026, qui remplace le fond sombre du prompt initial). **Une seule** couleur d'accent : orange brûlé `#c2410c`.
 - Titres en typographie grasse, en capitales, polices système (aucune police externe).
 - Boutons en pilule, une action principale par écran.
 
@@ -93,5 +93,6 @@ SEO Audit, AI SEO, Caveman, Find Skills, Diagram Design. Image-to-Code : URL à 
 - Police d'affiche Big Shoulders (OFL) auto-hébergée ; texte en polices système.
 - Visuels abstraits Canvas Design (philosophie « Trajectoire ») en l'absence de photos.
 - QCM : 10 questions, grille équilibrée (29 points max par profil), départage Hybride > Force > Endurance > Mobilité.
+- Passage au fond blanc et texte noir, sobre et épuré (28/11/2026), accent orange brûlé `#c2410c` pour garder le contraste AA.
 - Boutons en pilule (DESIGN.md) malgré la réserve d'anti-slop R-11 : à confirmer par le propriétaire.
 - Domaine placeholder `https://www.projet-hg.example` à remplacer avant la mise en ligne.

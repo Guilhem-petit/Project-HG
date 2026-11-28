@@ -22,9 +22,11 @@ POLICES = os.path.join(RACINE, ".claude", "skills", "canvas-design", "canvas-fon
 AFFICHE = os.path.join(POLICES, "BigShoulders-Bold.ttf")
 MONO = os.path.join(POLICES, "GeistMono-Regular.ttf")
 
-FOND = (11, 12, 14)
-ORANGE = (255, 90, 31)
-BLANC = (245, 245, 242)
+# Version claire (DESIGN.md v2) : fond blanc cassé, tracés noirs, accent orange brûlé.
+# BLANC garde son nom historique mais désigne l'encre des tracés (noir).
+FOND = (245, 245, 243)
+ORANGE = (194, 65, 12)
+BLANC = (17, 17, 17)
 ECHELLE = 3
 
 

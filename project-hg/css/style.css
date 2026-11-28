@@ -1,6 +1,6 @@
 /* ==========================================================================
    Projet HG : feuille de style unique du site
-   Référence : DESIGN.md (fond sombre, un seul accent orange, titres d'affiche).
+   Référence : DESIGN.md (fond blanc, texte noir, un seul accent orange brûlé, titres d'affiche).
    Mobile-first ; ruptures à 768 px et 1024 px.
    ========================================================================== */
 
@@ -15,19 +15,19 @@
 
 /* --- Variables (tokens de DESIGN.md) ------------------------------------- */
 :root {
-  --fond: #0b0c0e;
-  --surface: #15171b;
-  --surface-2: #1e2127;
-  --trait: #2a2e36;
-  --trait-fort: #767c89;
-  --texte: #f5f5f2;
-  --texte-doux: #b4b8bf;
-  --accent: #ff5a1f;
-  --accent-fort: #ff7a45;
-  --sur-accent: #0b0c0e;
-  --accent-teinte: rgba(255, 90, 31, 0.12);
-  --succes: #3ecf6e;
-  --erreur: #ff6b6b;
+  --fond: #ffffff;
+  --surface: #f5f5f3;
+  --surface-2: #ececea;
+  --trait: #e2e2df;
+  --trait-fort: #767b84;
+  --texte: #111111;
+  --texte-doux: #55595f;
+  --accent: #c2410c;
+  --accent-fort: #9a3412;
+  --sur-accent: #ffffff;
+  --accent-teinte: rgba(194, 65, 12, 0.08);
+  --succes: #15803d;
+  --erreur: #b91c1c;
 
   --police-affiche: "Big Shoulders", Impact, "Arial Narrow", sans-serif;
   --police-texte: "Helvetica Neue", "Segoe UI", Roboto, Arial, system-ui, sans-serif;
@@ -69,7 +69,7 @@
 }
 
 html {
-  color-scheme: dark;
+  color-scheme: light;
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
   scroll-padding-top: calc(var(--hauteur-entete) + 56px);
@@ -866,7 +866,7 @@ body.menu-ouvert {
 }
 
 .bloc-sport .bouton--principal:hover {
-  background: #23262c;
+  background: var(--surface-2);
   color: var(--texte);
 }
 
@@ -1573,7 +1573,7 @@ body.menu-ouvert {
   padding: 12px 16px;
   border: 2px solid var(--trait-fort);
   border-radius: var(--rayon-champ);
-  background: var(--surface-2);
+  background: var(--fond);
   color: var(--texte);
   font: inherit;
 }

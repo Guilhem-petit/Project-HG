@@ -1,12 +1,11 @@
 # État du projet HG
 
 **Dernière mise à jour : 28/11/2026**
-**Commit : `docs: vérification finale et README`**
-Résumé : vérification finale. qa-testeur a testé les 7 pages à 375, 768 et 1280 px (0 erreur console,
-liens internes OK, QCM : profil renvoyé sur les 3 276 800 combinaisons de réponses, email invalide
-refusé) ; 0 bloquant restant. Rapport SEO final dans `docs/seo/rapport-seo.md`. Status line
-vérifiée (affichage jour / semaine en ~50 ms) ; tableau de bord vérifié dans Chromium
-(rafraîchissement en moins de 6 s après une nouvelle délégation). README complet.
+**Commit : `style: passe le site en fond blanc, sobre et épuré`**
+Résumé : à ta demande, le site passe en fond blanc et texte noir, rendu sobre et épuré.
+L'accent devient un orange brûlé `#c2410c` (l'orange vif de la v1 n'avait pas assez de contraste
+sur blanc). DESIGN.md (v2), les visuels Canvas Design et le tableau de bord suivent. Vérifié dans
+Chromium à 375 et 1280 px : aucune erreur console, aucun débordement, contrastes AA.
 
 ## Avancement global
 
@@ -115,6 +114,9 @@ vérifiée (affichage jour / semaine en ~50 ms) ; tableau de bord vérifié dans
 - **Contact** : le sport est prérempli depuis le dernier résultat du QCM s'il existe.
 - **Contraste** : `--trait-fort` passe de `#5a606b` à `#767c89` (bordures de champs à 3,85:1 au minimum, vérifié avec le script d'antislop-human).
 - **Tokens** : `outils/dashboard/tokens.json` est régénéré par la status line et n'est plus suivi par git.
+- **Thème clair (v2)** : fond blanc, texte `#111111`, texte secondaire `#55595f`, accent `#c2410c`
+  avec texte blanc dessus, bordures de champs `#767b84` sur fond blanc (contrastes vérifiés avec
+  antislop-human). Les schémas de `docs/` restent en sombre (outils internes).
 - **Corrections QA** : en-tête opaque (le `backdrop-filter` rognait le menu mobile), lien du bandeau à
   44 px, tableaux de séances défilables au clavier (`role="region"`, `tabindex="0"`), `color-scheme: dark`,
   `touch-action: manipulation`, titres équilibrés, bouton d'envoi pleine largeur sur mobile, CTA

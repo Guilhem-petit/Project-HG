@@ -1,30 +1,30 @@
 ---
-version: 1.0
+version: 2.0
 name: Projet HG
 description: |
-  Site de coaching sportif sur fond sombre. Un seul accent orange vif, des titres d'affiche en
-  capitales condensées et très grasses, des boutons en pilule, des cartes plates sans ombre.
-  La typographie et les visuels Canvas Design portent l'énergie ; l'interface reste calme et lisible.
+  Site de coaching sportif sobre et épuré : fond blanc, texte noir, un seul accent orange brûlé
+  réservé aux boutons, aux repères et au bloc « Adapte ton entraînement à ton sport ». Titres
+  d'affiche en capitales condensées, boutons en pilule, cartes plates sans ombre.
 sources:
   - "UI UX Pro Max : pattern Hero + preuve sociale + CTA, style Dark Mode (OLED), orange énergique"
   - "Awesome DESIGN.md : design-md/nike (contraste typographique extrême, CTA pilule, cartes plates, une action principale par écran), inversé en fond sombre"
-  - "Charte du projet : fond sombre, un seul accent vif, titres gras"
+  - "Charte du projet v2 (demande du propriétaire, 28/11/2026) : fond blanc, texte noir, sobre et épuré ; un seul accent, titres gras"
 priorite: "DESIGN.md > anti-slop > Taste Skill et autres skills"
 
 colors:
-  fond: "#0b0c0e"          # page
-  surface: "#15171b"       # cartes, panneaux
-  surface-2: "#1e2127"     # champs, pistes de progression, survol
-  trait: "#2a2e36"         # bordures fines (décoratives)
-  trait-fort: "#767c89"    # bordures de champs et contrôles (3,85:1 à 4,67:1, vérifié avec antislop-human)
-  texte: "#f5f5f2"         # texte principal (17,9:1 sur fond)
-  texte-doux: "#b4b8bf"    # texte secondaire (9,8:1 sur fond, 9,0:1 sur surface)
-  accent: "#ff5a1f"        # orange vif : CTA, focus, éléments focaux (6,3:1 sur fond)
-  accent-fort: "#ff7a45"   # survol du CTA
-  sur-accent: "#0b0c0e"    # texte sur fond orange (6,3:1). Jamais de blanc sur orange (3,1:1).
-  accent-teinte: "rgba(255,90,31,0.12)"
-  succes: "#3ecf6e"        # validation de formulaire uniquement
-  erreur: "#ff6b6b"        # erreurs de formulaire uniquement (6,6:1 sur fond)
+  fond: "#ffffff"          # page
+  surface: "#f5f5f3"       # sections alternées, cartes sur fond blanc
+  surface-2: "#ececea"     # pistes de progression, survols
+  trait: "#e2e2df"         # bordures fines (décoratives)
+  trait-fort: "#767b84"    # bordures de champs et contrôles (4,25:1 sur blanc, 3,6:1 sur surface-2)
+  texte: "#111111"         # texte principal (18,9:1 sur blanc)
+  texte-doux: "#55595f"    # texte secondaire (7,1:1 sur blanc, 6,5:1 sur surface)
+  accent: "#c2410c"        # orange brûlé : CTA, focus, surtitres, éléments focaux (5,2:1 sur blanc)
+  accent-fort: "#9a3412"   # survol du CTA
+  sur-accent: "#ffffff"    # texte sur fond orange (5,2:1)
+  accent-teinte: "rgba(194,65,12,0.08)"
+  succes: "#15803d"        # validation de formulaire uniquement
+  erreur: "#b91c1c"        # erreurs de formulaire uniquement (6,5:1 sur blanc)
 
 typography:
   affiche:   { fontFamily: "Big Shoulders (auto-hébergée, OFL)", weight: 700, size: "clamp(3rem, 11vw, 8.5rem)", lineHeight: 0.88, transform: uppercase, letterSpacing: "-0.01em" }
@@ -51,24 +51,24 @@ autres skills** (Taste Skill, UI UX Pro Max…).
 ## 1. Intention
 
 Le site parle à quelqu'un qui reprend le sport comme à un athlète confirmé. Il doit donner envie
-de bouger sans crier. L'énergie vient de **deux choses seulement** : des titres d'affiche immenses
-en capitales condensées, et un orange vif utilisé avec parcimonie. Tout le reste est calme : fond
-presque noir, texte clair, cartes plates, beaucoup d'espace.
+de bouger sans crier. La page est **sobre et épurée** : fond blanc, texte noir, beaucoup d'espace,
+cartes plates. L'énergie vient de **deux choses seulement** : des titres d'affiche en capitales
+condensées, et un orange brûlé utilisé avec parcimonie.
 
-Pourquoi un fond sombre (règle anti-slop « Dark Mode Default ») : c'est la charte demandée par le
-propriétaire du projet, et elle sert le registre « salle de sport le soir, chrono, effort ».
-Le site n'a qu'un thème ; il est vérifié en entier.
+Version 2 (28/11/2026) : le propriétaire a remplacé le fond sombre par un fond blanc avec texte
+noir. Le site n'a qu'un thème (clair), vérifié en entier.
 
 ## 2. Couleurs
 
-- **Un seul accent : l'orange `#ff5a1f`.** Il sert au bouton principal, à l'anneau de focus, au
-  surtitre des sections, à la barre de progression du QCM et à un seul élément focal par écran.
-  Jamais en grand aplat de fond de section, sauf le bloc « Adapte ton entraînement à ton sport »
-  (le plus visible de l'accueil) et le bandeau sport, qui sont la signature de la marque.
-- Texte sur orange : toujours `sur-accent` (`#0b0c0e`). Jamais de blanc sur orange.
+- **Un seul accent : l'orange brûlé `#c2410c`.** Il sert au bouton principal, à l'anneau de focus,
+  aux surtitres, à la barre de progression du QCM et à un seul élément focal par écran.
+  En aplat, seulement pour le bloc « Adapte ton entraînement à ton sport » (le plus visible de
+  l'accueil) et le bandeau sport, signature de la marque.
+- Texte sur orange : toujours blanc (`sur-accent`, 5,2:1). L'orange vif `#ff5a1f` de la v1 n'est
+  plus utilisé : sur fond blanc il n'atteint pas le contraste AA pour du texte.
 - Le vert et le rouge ne servent qu'aux états de formulaire (validé / erreur), avec un texte en plus
   de la couleur.
-- Pas de dégradé violet ou bleu, pas de verre dépoli, pas de lueur. Une seule lueur tolérée : aucune.
+- Pas de dégradé, pas de verre dépoli, pas de lueur, pas d'ombre portée.
 
 ## 3. Typographie
 
@@ -101,7 +101,7 @@ Le site n'a qu'un thème ; il est vérifié en entier.
   petite flèche décorative.
 
 ### Cartes
-- Fond `surface`, bordure 1 px `trait`, rayon 16 px, **aucune ombre**. Padding 24 px.
+- Fond `surface` (blanc sur une section `surface`), bordure 1 px `trait`, rayon 16 px, **aucune ombre**. Padding 24 px.
 - Carte cliquable : toute la carte est un lien ; au survol elle monte de 2 px et sa bordure passe
   en `trait-fort`.
 
@@ -113,7 +113,7 @@ Le site n'a qu'un thème ; il est vérifié en entier.
   Échap, clic sur un lien ou le bouton. Focus piégé dans le menu ouvert.
 - Lien de la page courante : `aria-current="page"` et soulignement orange de 2 px.
 - **Bandeau sport** sous l'en-tête, sur toutes les pages sauf `sports.html` : bande orange, texte
-  sombre, une phrase et un lien « Adapte ton entraînement à ton sport ».
+  blanc, une phrase et un lien « Adapte ton entraînement à ton sport ».
 
 ### QCM
 - Une question par écran. Barre de progression orange sur piste `surface-2`, texte « Question 3 sur 10 ».
@@ -123,7 +123,7 @@ Le site n'a qu'un thème ; il est vérifié en entier.
   n'est choisi, avec `cursor: not-allowed`).
 
 ### Formulaire
-- Label visible au-dessus de chaque champ, champ fond `surface-2`, bordure `trait-fort`, rayon 12 px,
+- Label visible au-dessus de chaque champ, champ fond blanc, bordure `trait-fort`, rayon 12 px,
   hauteur 48 px. Focus : anneau orange 3 px.
 - Erreur : texte `erreur` sous le champ concerné, lié par `aria-describedby`, champ `aria-invalid`.
 
@@ -136,8 +136,9 @@ Le site n'a qu'un thème ; il est vérifié en entier.
 - Uniquement des visuels créés avec Canvas Design (`assets/img/`) ou des photos libres de droits
   stockées localement ; sinon un emplacement nommé (`<!-- IMAGE : athlète en sprint -->`).
 - Philosophie des visuels Canvas Design : « **Trajectoire** ». Des tracés de mouvement (courbes de
-  course, arcs de saut, lignes de vitesse) en orange et blanc cassé sur fond presque noir,
+  course, arcs de saut, lignes de vitesse) en noir et orange,
   composés comme des chronophotographies abstraites, avec une typographie d'affiche.
+  Version 2 : tracés noirs et orange brûlé sur fond blanc cassé `#f5f5f3`.
 - Aucune légende sous les visuels. `alt` descriptif, `width` et `height` renseignés.
 
 ## 7. Mouvement
