@@ -1,16 +1,16 @@
 # État du projet HG
 
 **Dernière mise à jour : 28/11/2026**
-**Commit : `feat: ajoute le design system et les visuels`**
-Résumé : phase 1, étape 3 (designer-ui). `DESIGN.md` fusionne le design system généré par
-UI UX Pro Max, le DESIGN.md « nike » d'Awesome DESIGN.md (inversé en fond sombre) et la charte du
-projet. `css/style.css` porte tous les composants. Les 8 visuels sont créés avec Canvas Design
-(philosophie « Trajectoire »), la police d'affiche est auto-hébergée.
+**Commit : `feat: ajoute les pages et le QCM`**
+Résumé : phase 1, étape 4 (dev-frontend). Les 7 pages sont en place avec un en-tête, un bandeau
+sport et un pied de page communs. Le QCM, l'outil morpho, les fiches sport et le formulaire de
+contact fonctionnent (vérifiés dans Chromium : aucune erreur console, aucun débordement à 375 et
+1280 px, email invalide refusé, profil renvoyé quelles que soient les réponses).
 
 ## Avancement global
 
-<!-- avancement: 15/24 -->
-`[███████████████░░░░░░░░░] 63 %` (15 fonctionnalités terminées sur 24)
+<!-- avancement: 22/24 -->
+`[██████████████████████░░] 92 %` (22 fonctionnalités terminées sur 24)
 
 ## ✅ Fonctionnalités terminées
 
@@ -29,10 +29,17 @@ projet. `css/style.css` porte tous les composants. Les 8 visuels sont créés av
 13. **Design system** : `DESIGN.md`, `css/style.css`, `assets/fonts/` (Big Shoulders, OFL)
 14. **Structure des pages** : `docs/structure-pages.md`
 15. **Visuels Canvas Design** : `assets/img/` (hero, 4 profils, 2 couvertures, Open Graph, favicon), `docs/visuels/` (philosophie, PDF des couvertures), générateur `outils/visuels/generer.py`
+16. **Socle commun** (menu fixe, burger accessible au clavier, Échap, focus gardé, bandeau sport) : `js/main.js`, toutes les pages
+17. **QCM « Quel athlète es-tu ? »** : `pages/quiz.html`, `js/quiz.js` (progression, retour, résultat, `localStorage` en try/catch)
+18. **Adaptation à ton sport** : `pages/sports.html`, `js/sports.js` (8 sports, lien direct `sports.html#rugby`)
+19. **Accueil** : `index.html` (hero, 4 profils, bloc sport orange, guides, explosivité, témoignages placeholders, FAQ)
+20. **Guides et Explosivité** : `pages/guides.html`, `pages/explosivite.html`
+21. **Morpho-anatomie** : `pages/morpho.html`, `js/morpho.js`
+22. **Contact / Réservation** : `pages/contact.html`, `js/contact.js` (validation, erreurs sous les champs, confirmation)
 
 ## 🚧 En cours
 
-- Étape 4 : HTML et JavaScript des 7 pages (dev-frontend)
+- Étape 5 : textes, SEO Audit, AI SEO (seo-marketing)
 
 ## ⏳ Reste à faire (par ordre de priorité)
 
@@ -113,6 +120,12 @@ projet. `css/style.css` porte tous les composants. Les 8 visuels sont créés av
   `outils/visuels/generer.py` (Pillow). Les visuels de personnes restent des emplacements nommés.
 - **Étapes designer-ui et dev-frontend** : réalisées directement par la session principale en suivant
   les fiches de ces agents (et inscrites au tableau de bord), pour garder le CSS et le HTML cohérents.
+- **Pages statiques** : l'en-tête et le pied de page sont écrits en HTML dans chaque page (pas
+  d'injection par JavaScript) pour le référencement et le fonctionnement sans JS. Le contenu des
+  fiches (QCM, sports, morpho) est rendu par JavaScript depuis `js/data/`, comme demandé.
+- **Domaine** : les URL canoniques et Open Graph utilisent `https://www.projet-hg.example`
+  (placeholder `DOMAINE`).
+- **Contact** : le sport est prérempli depuis le dernier résultat du QCM s'il existe.
 - **QCM** : profil Force → guide Prise de masse ; Hybride → coaching Explosivité ; Endurance → page
   Sports ; Mobilité → guide Sèche. Égalité départagée dans l'ordre Hybride, Force, Endurance, Mobilité.
   La question du sport a 8 réponses (une par fiche sport). Durées : Sèche 8 semaines, Prise de masse 12.
@@ -127,6 +140,14 @@ projet. `css/style.css` porte tous les composants. Les 8 visuels sont créés av
 - **Diagram Design** : option (d) « tokens collés » pour la style guide gate, sans éditer les fichiers du skill. Skin sombre : paper `#0b0c0e`, paper-2 `#15171b`, ink `#f5f5f2`, muted `#b4b8bf`, soft `#9a9fa8`, accent orange `#ff5a1f` (1 à 2 éléments focaux par schéma). Polices système uniquement, aucune ressource externe (les `<link>` Google Fonts des modèles sont retirés).
 
 ## 🔁 Placeholders à remplacer
+
+- **Prix** : `PRIX_GUIDE_SECHE`, `PRIX_GUIDE_MASSE` (`index.html`, `pages/guides.html`)
+- **Liens d'achat** : `LIEN_ACHAT_GUIDE_SECHE`, `LIEN_ACHAT_GUIDE_MASSE` (`pages/guides.html`, boutons `href="#LIEN_..."`)
+- **Témoignages** : `[TÉMOIGNAGE À VENIR 1]` à `3` (`index.html`), à remplacer par de vrais avis avec accord
+- **Email de contact** : `EMAIL_CONTACT` (`pages/contact.html`) ; envoi réel du formulaire à brancher (aucun backend)
+- **Domaine** : `https://www.projet-hg.example` dans les balises canonical et Open Graph de toutes les pages
+- **Logo** : logo texte « PROJET HG » en attendant un vrai logo `[LOGO]`
+- **Photos** : aucune photo réelle ; visuels abstraits Canvas Design à la place
 
 - **Image-to-Code** : l'URL du dépôt n'a pas été fournie dans le prompt (`[COLLE ICI L'URL DU DÉPÔT]`).
   Le skill n'est pas installé.

@@ -41,7 +41,21 @@
       "tokens": 0,
       "statut": "termine",
       "agent_id": null
+    },
+    {
+      "id": "dev-1",
+      "agent": "dev-frontend",
+      "tache": "HTML et JS des 7 pages, logique du QCM",
+      "niveau": "L",
+      "modele": "opus",
+      "effort": "high",
+      "debut": "2026-11-28T11:14:57+00:00",
+      "fin": "2026-11-28T11:14:57+00:00",
+      "duree_ms": 0,
+      "tokens": 0,
+      "statut": "termine",
+      "agent_id": null
     }
   ],
-  "derniere_activite": "2026-11-28T11:10:39+00:00"
+  "derniere_activite": "2026-11-28T11:14:57+00:00"
 }

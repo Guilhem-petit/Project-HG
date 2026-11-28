@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contact et réservation d'un coaching | Projet HG</title>
+  <meta name="description" content="Réserve ton coaching Explosivité ou pose ta question sur les guides. Indique ton sport et ton objectif, on te répond par email.">
+  <link rel="canonical" href="https://www.projet-hg.example/pages/contact.html">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="fr_FR">
+  <meta property="og:site_name" content="Projet HG">
+  <meta property="og:title" content="Contact et réservation | Projet HG">
+  <meta property="og:description" content="Réserve ton coaching Explosivité ou pose ta question sur les guides. Indique ton sport et ton objectif, on te répond par email.">
+  <meta property="og:url" content="https://www.projet-hg.example/pages/contact.html">
+  <meta property="og:image" content="https://www.projet-hg.example/assets/img/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0b0c0e">
+  <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="../assets/fonts/big-shoulders-bold.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+  <a class="lien-evitement" href="#contenu">Aller au contenu</a>
+
+  <header class="entete">
+    <div class="wrap entete__barre">
+      <a class="logo" href="../index.html" aria-label="Projet HG, accueil">Projet <span>HG</span></a>
+      <button class="burger" type="button" aria-expanded="false" aria-controls="menu-principal" aria-label="Ouvrir le menu">
+        <span class="burger__icone" aria-hidden="true"></span>
+        <span class="burger__texte" aria-hidden="true">Menu</span>
+      </button>
+      <nav class="nav" id="menu-principal" aria-label="Navigation principale">
+        <ul class="nav__liste">
+          <li><a class="nav__lien" href="quiz.html">Le QCM</a></li>
+          <li><a class="nav__lien" href="sports.html">Ton sport</a></li>
+          <li><a class="nav__lien" href="morpho.html">Morpho</a></li>
+          <li><a class="nav__lien" href="guides.html">Guides</a></li>
+          <li><a class="nav__lien" href="explosivite.html">Explosivité</a></li>
+          <li><a class="nav__lien" href="contact.html" aria-current="page">Contact</a></li>
+        </ul>
+        <a class="bouton bouton--principal" href="quiz.html">Trouve ton profil</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="decalage-entete">
+    <div class="bandeau-sport">
+      <div class="wrap">
+        <p>Football, natation, combat… ton sport change tout.</p>
+        <a href="sports.html">Adapte ton entraînement à ton sport</a>
+      </div>
+    </div>
+
+    <main id="contenu">
+      <section class="hero hero--page" aria-labelledby="titre-page">
+        <div class="wrap">
+          <div>
+            <p class="surtitre" data-entree>Contact et réservation</p>
+            <h1 id="titre-page" data-entree="2">Parlons de ton entraînement</h1>
+            <p class="chapeau" data-entree="3">Une question sur un guide, une demande de coaching Explosivité ou un plan adapté à ton sport : écris-nous, on te répond par email.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section section--surface" aria-labelledby="titre-formulaire">
+        <div class="wrap fiche__colonnes">
+          <div>
+            <h2 id="titre-formulaire">Ton message</h2>
+            <p class="texte-doux">Tous les champs sont obligatoires.</p>
+            <form class="formulaire" id="formulaire-contact" novalidate>
+              <div class="champ">
+                <label for="nom">Nom ou prénom</label>
+                <input id="nom" name="nom" type="text" autocomplete="name" required aria-describedby="erreur-nom">
+                <p class="champ__erreur" id="erreur-nom" aria-live="polite"></p>
+              </div>
+              <div class="champ">
+                <label for="email">Email</label>
+                <input id="email" name="email" type="email" autocomplete="email" inputmode="email" required aria-describedby="erreur-email">
+                <p class="champ__erreur" id="erreur-email" aria-live="polite"></p>
+              </div>
+              <div class="champ">
+                <label for="sport">Ton sport</label>
+                <select id="sport" name="sport" required aria-describedby="erreur-sport">
+                  <option value="">Choisis ton sport</option>
+                  <option value="running">Running</option>
+                  <option value="football">Football</option>
+                  <option value="rugby">Rugby</option>
+                  <option value="natation">Natation</option>
+                  <option value="basket">Basket</option>
+                  <option value="combat">Sports de combat</option>
+                  <option value="tennis">Tennis</option>
+                  <option value="autre">Autre sport</option>
+                </select>
+                <p class="champ__erreur" id="erreur-sport" aria-live="polite"></p>
+              </div>
+              <div class="champ">
+                <label for="objectif">Ton objectif principal</label>
+                <select id="objectif" name="objectif" required aria-describedby="erreur-objectif">
+                  <option value="">Choisis ton objectif</option>
+                  <option>Reprendre le sport en douceur</option>
+                  <option>Affiner ma silhouette (sèche)</option>
+                  <option>Prendre du muscle</option>
+                  <option>Gagner en explosivité</option>
+                  <option>Préparer une saison ou une compétition</option>
+                  <option>Gagner en mobilité</option>
+                  <option>Autre objectif</option>
+                </select>
+                <p class="champ__erreur" id="erreur-objectif" aria-live="polite"></p>
+              </div>
+              <div class="champ">
+                <label for="message">Ton message</label>
+                <p class="champ__aide" id="aide-message">Ton niveau, tes disponibilités, ton prochain objectif sportif.</p>
+                <textarea id="message" name="message" rows="6" required aria-describedby="aide-message erreur-message"></textarea>
+                <p class="champ__erreur" id="erreur-message" aria-live="polite"></p>
+              </div>
+              <div>
+                <button class="bouton bouton--principal" type="submit">Envoyer mon message</button>
+              </div>
+            </form>
+            <div class="confirmation" id="confirmation" tabindex="-1" hidden role="status">
+              <h2>Message envoyé, <span id="confirmation-nom">merci</span> !</h2>
+              <p>On te répond par email dans les meilleurs délais. En attendant, fais le QCM si ce n'est pas déjà fait : ton profil nous aidera à préparer ta première séance.</p>
+              <p class="texte-doux">Version de démonstration : aucun message n'est réellement transmis (le site n'a pas encore de serveur d'envoi).</p>
+              <div class="boutons">
+                <a class="bouton bouton--principal" href="quiz.html">Trouve ton profil</a>
+                <button class="bouton bouton--secondaire" type="button" id="nouveau-message">Écrire un autre message</button>
+              </div>
+            </div>
+          </div>
+          <div class="carte">
+            <h3>Ce qui se passe ensuite</h3>
+            <ol class="seance">
+              <li>On lit ton message et ton objectif.</li>
+              <li>On te répond par email avec une proposition : guide, coaching Explosivité ou plan adapté à ton sport.</li>
+              <li>Si tu choisis le coaching, on fixe ensemble ton bilan de départ.</li>
+            </ol>
+            <p class="texte-doux">Contact direct : <span class="code-placeholder">EMAIL_CONTACT</span></p>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <footer class="pied">
+    <div class="wrap">
+      <div class="pied__grille">
+        <div>
+          <a class="logo" href="../index.html">Projet <span>HG</span></a>
+          <p class="texte-doux texte-court">Coaching musculation et running. L'entraînement s'adapte à ton profil, à ta morphologie et à ton sport.</p>
+          <p class="avertissement-sante"><strong>Avertissement santé :</strong> consulte un médecin avant de reprendre le sport, surtout en cas de douleur ou d'antécédents. Les contenus de ce site sont des conseils d'entraînement, pas des conseils médicaux.</p>
+        </div>
+        <nav aria-label="Pages du site">
+          <p class="pied__titre">Le site</p>
+          <ul>
+            <li><a href="quiz.html">Le QCM « Quel athlète es-tu ? »</a></li>
+            <li><a href="sports.html">Adapte ton entraînement à ton sport</a></li>
+            <li><a href="morpho.html">Morpho-anatomie</a></li>
+            <li><a href="guides.html">Guides Sèche et Prise de masse</a></li>
+            <li><a href="explosivite.html">Coaching Explosivité</a></li>
+          </ul>
+        </nav>
+        <div>
+          <p class="pied__titre">Contact</p>
+          <ul>
+            <li><a href="contact.html">Écrire au coach</a></li>
+            <li><a href="contact.html#formulaire-contact">Réserver un coaching</a></li>
+          </ul>
+        </div>
+      </div>
+      <p class="pied__bas">© <span data-annee>2026</span> Projet HG. Police Big Shoulders sous licence OFL. Visuels créés pour Projet HG.</p>
+    </div>
+  </footer>
+
+  <script src="../js/main.js"></script>
+  <script src="../js/contact.js"></script>
+</body>
+</html>

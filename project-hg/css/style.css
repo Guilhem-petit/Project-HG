@@ -252,9 +252,10 @@ button:disabled {
 }
 
 .logo {
-  display: inline-flex;
-  align-items: center;
+  display: inline-block;
+  line-height: 44px;
   min-height: 44px;
+  white-space: nowrap;
   font-family: var(--police-affiche);
   font-size: 1.75rem;
   font-weight: 700;
@@ -573,7 +574,7 @@ body.menu-ouvert {
 }
 
 .hero__titre {
-  font-size: clamp(3rem, 12vw, 8.5rem);
+  font-size: clamp(3rem, 11vw, 6.75rem);
   line-height: 0.88;
   margin-bottom: var(--espace-lg);
 }
@@ -617,11 +618,11 @@ body.menu-ouvert {
 
 @media (min-width: 1024px) {
   .hero__grille {
-    grid-template-columns: 1.1fr 0.9fr;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
   }
 
   .hero__grille--page {
-    grid-template-columns: 1.3fr 0.7fr;
+    grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.7fr);
   }
 }
 
@@ -727,6 +728,27 @@ body.menu-ouvert {
 
 .carte--lien:hover .carte__image img {
   transform: scale(1.03);
+}
+
+/* Carte avec visuel à gauche (couvertures de guides) à partir de 768 px. */
+@media (min-width: 768px) {
+  .carte--horizontale {
+    display: grid;
+    grid-template-columns: minmax(0, 0.42fr) minmax(0, 0.58fr);
+    column-gap: var(--espace-lg);
+    align-content: start;
+  }
+
+  .carte--horizontale .carte__image {
+    grid-row: 1 / span 5;
+    margin: calc(-1 * var(--espace-lg)) 0 calc(-1 * var(--espace-lg)) calc(-1 * var(--espace-lg));
+    border-radius: var(--rayon-carte) 0 0 var(--rayon-carte);
+  }
+
+  .carte--horizontale .carte__image img {
+    height: 100%;
+    object-fit: cover;
+  }
 }
 
 .carte__pied {
@@ -1617,5 +1639,59 @@ body.menu-ouvert {
   .bouton:hover,
   .carte--lien:hover .carte__image img {
     transform: none;
+  }
+}
+
+/* --- Tableaux (séances types) ------------------------------------------------------ */
+.table-defile {
+  overflow-x: auto;
+  margin-bottom: var(--espace-md);
+}
+
+.tableau {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9375rem;
+}
+
+.tableau caption {
+  text-align: left;
+  color: var(--texte-doux);
+  font-size: 0.875rem;
+  padding-bottom: var(--espace-sm);
+}
+
+.tableau th,
+.tableau td {
+  padding: 10px 12px 10px 0;
+  border-bottom: 1px solid var(--trait);
+  text-align: left;
+  vertical-align: top;
+}
+
+.tableau th {
+  color: var(--texte-doux);
+  font-weight: 700;
+}
+
+.tableau td:not(:first-child) {
+  white-space: nowrap;
+}
+
+.carte h4 {
+  margin-top: var(--espace-lg);
+}
+
+.carte h3 + h4 {
+  margin-top: var(--espace-sm);
+}
+
+.fiche__colonnes > * + * {
+  margin-top: var(--espace-lg);
+}
+
+@media (min-width: 1024px) {
+  .fiche__colonnes > * + * {
+    margin-top: 0;
   }
 }
