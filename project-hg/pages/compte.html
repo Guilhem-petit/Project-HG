@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mon compte | Projet HG</title>
+  <meta name="description" content="Crée ton compte Projet HG ou connecte-toi avec ton email et ton mot de passe.">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#f4f3ef">
+  <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="../assets/fonts/big-shoulders-bold.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+  <a class="lien-evitement" href="#contenu">Aller au contenu</a>
+
+  <header class="entete">
+    <div class="wrap entete__barre">
+      <a class="logo" href="../index.html" aria-label="Projet HG, accueil">Projet <span>HG</span></a>
+      <button class="burger" type="button" aria-expanded="false" aria-controls="menu-principal" aria-label="Ouvrir le menu">
+        <span class="burger__icone" aria-hidden="true"></span>
+        <span class="burger__texte" aria-hidden="true">Menu</span>
+      </button>
+      <nav class="nav" id="menu-principal" aria-label="Navigation principale">
+        <ul class="nav__liste">
+          <li><a class="nav__lien" href="quiz.html">Le QCM</a></li>
+          <li><a class="nav__lien" href="sports.html">Ton sport</a></li>
+          <li><a class="nav__lien" href="morpho.html">Morpho</a></li>
+          <li><a class="nav__lien" href="guides.html">Guides</a></li>
+          <li><a class="nav__lien" href="explosivite.html">Explosivité</a></li>
+          <li><a class="nav__lien" href="calendrier.html">Calendrier</a></li>
+          <li><a class="nav__lien" href="contact.html">Contact</a></li>
+        </ul>
+        <a class="bouton bouton--principal" href="quiz.html">Trouve ton profil</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="decalage-entete">
+    <div class="bandeau-sport">
+      <div class="wrap">
+        <p>Football, natation, combat… ton sport change tout.</p>
+        <a href="sports.html">Adapte ton entraînement à ton sport</a>
+      </div>
+    </div>
+
+    <main id="contenu">
+      <section class="hero hero--page" aria-labelledby="titre-page">
+        <div class="wrap">
+          <div>
+            <p class="surtitre" data-entree>Mon compte</p>
+            <h1 id="titre-page" data-entree="2">Ton espace athlète</h1>
+            <p class="chapeau" data-entree="3">Connecte-toi pour retrouver ton profil et suivre ta progression. Pas encore de compte ? Crée-le en une minute avec ton email.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section section--surface" aria-label="Connexion et inscription">
+        <div class="wrap">
+          <div class="compte">
+            <!-- Service indisponible : page ouverte sans le serveur (serveur/serveur.py). -->
+            <p class="alerte" id="alerte-serveur" role="alert" hidden>Le service de compte est indisponible pour le moment. Réessaie dans quelques minutes.</p>
+
+            <!-- Étape : connexion -->
+            <div class="compte__vue" id="vue-connexion" hidden>
+              <h2>Se connecter</h2>
+              <form class="formulaire" id="formulaire-connexion" novalidate>
+                <div class="champ">
+                  <label for="connexion-email">Email ou identifiant</label>
+                  <input id="connexion-email" name="email" type="text" autocomplete="username" autocapitalize="none" spellcheck="false" required aria-describedby="erreur-connexion-email">
+                  <p class="champ__erreur" id="erreur-connexion-email" aria-live="polite"></p>
+                </div>
+                <div class="champ">
+                  <label for="connexion-mdp">Mot de passe</label>
+                  <input id="connexion-mdp" name="motDePasse" type="password" autocomplete="current-password" required aria-describedby="erreur-connexion-mdp">
+                  <p class="champ__erreur" id="erreur-connexion-mdp" aria-live="polite"></p>
+                </div>
+                <p class="champ__erreur" id="erreur-connexion" role="alert"></p>
+                <div>
+                  <button class="bouton bouton--principal" type="submit">Me connecter</button>
+                </div>
+              </form>
+              <p class="compte__bascule">Pas encore de compte ? <button class="bouton-lien" type="button" data-vers="inscription">Créer mon compte</button></p>
+            </div>
+
+            <!-- Étape : inscription -->
+            <div class="compte__vue" id="vue-inscription" hidden>
+              <h2>Créer mon compte</h2>
+              <p class="texte-doux">Tu recevras un code par email pour confirmer ton adresse.</p>
+              <form class="formulaire" id="formulaire-inscription" novalidate>
+                <div class="champ">
+                  <label for="inscription-email">Email</label>
+                  <input id="inscription-email" name="email" type="email" autocomplete="email" inputmode="email" required aria-describedby="erreur-inscription-email">
+                  <p class="champ__erreur" id="erreur-inscription-email" aria-live="polite"></p>
+                </div>
+                <div class="champ">
+                  <label for="inscription-mdp">Mot de passe</label>
+                  <p class="champ__aide" id="aide-inscription-mdp">8 caractères minimum.</p>
+                  <input id="inscription-mdp" name="motDePasse" type="password" autocomplete="new-password" minlength="8" required aria-describedby="aide-inscription-mdp erreur-inscription-mdp">
+                  <p class="champ__erreur" id="erreur-inscription-mdp" aria-live="polite"></p>
+                </div>
+                <div class="champ">
+                  <label for="inscription-mdp2">Confirme ton mot de passe</label>
+                  <input id="inscription-mdp2" name="confirmation" type="password" autocomplete="new-password" required aria-describedby="erreur-inscription-mdp2">
+                  <p class="champ__erreur" id="erreur-inscription-mdp2" aria-live="polite"></p>
+                </div>
+                <p class="champ__erreur" id="erreur-inscription" role="alert"></p>
+                <div>
+                  <button class="bouton bouton--principal" type="submit">Recevoir mon code</button>
+                </div>
+              </form>
+              <p class="compte__bascule">Déjà inscrit ? <button class="bouton-lien" type="button" data-vers="connexion">Me connecter</button></p>
+            </div>
+
+            <!-- Étape : saisie du code reçu par mail -->
+            <div class="compte__vue" id="vue-verification" hidden>
+              <h2>Vérifie ton email</h2>
+              <p>On a envoyé un code à 6 chiffres à <strong id="verification-email"></strong>. Il est valable 10 minutes. Pense à regarder dans tes spams.</p>
+              <form class="formulaire" id="formulaire-verification" novalidate>
+                <div class="champ">
+                  <label for="verification-code">Code de vérification</label>
+                  <input class="champ__code" id="verification-code" name="code" type="text" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" required aria-describedby="erreur-verification-code">
+                  <p class="champ__erreur" id="erreur-verification-code" aria-live="polite"></p>
+                </div>
+                <div>
+                  <button class="bouton bouton--principal" type="submit">Valider mon code</button>
+                </div>
+              </form>
+              <p class="texte-doux" id="info-renvoi" role="status"></p>
+              <p class="compte__bascule">
+                <button class="bouton-lien" type="button" id="renvoyer-code">Renvoyer un code</button>
+                <span aria-hidden="true">·</span>
+                <button class="bouton-lien" type="button" data-vers="inscription">Changer d'adresse</button>
+              </p>
+            </div>
+
+            <!-- Étape : connecté -->
+            <div class="compte__vue confirmation" id="vue-connecte" tabindex="-1" hidden>
+              <h2>Bonjour, <span id="connecte-nom"></span></h2>
+              <p class="texte-doux">Compte : <span id="connecte-email"></span></p>
+
+              <!-- Profil : photo et nom d'utilisateur -->
+              <div class="profil-edition">
+                <div class="profil-edition__photo">
+                  <span class="profil-edition__apercu" id="apercu-photo" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" focusable="false"><circle cx="12" cy="9" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg>
+                  </span>
+                  <div class="profil-edition__actions">
+                    <!-- Le vrai champ fichier est caché ; le libellé fait office de bouton. -->
+                    <input class="visuellement-cache" id="champ-photo" type="file" accept="image/jpeg,image/png,image/webp">
+                    <label class="bouton bouton--secondaire" for="champ-photo" id="libelle-photo">Importer une photo</label>
+                    <button class="bouton-lien" type="button" id="retirer-photo" hidden>Retirer la photo</button>
+                    <p class="texte-doux profil-edition__aide">JPEG, PNG ou WebP. Recadrée en carré.</p>
+                    <p class="champ__erreur" id="erreur-photo" role="alert"></p>
+                  </div>
+                </div>
+
+                <form class="formulaire" id="formulaire-nom" novalidate>
+                  <div class="champ">
+                    <label for="champ-nom">Nom d'utilisateur</label>
+                    <p class="champ__aide" id="aide-nom">C'est ce nom que voit le coach dans le chat. 2 à 30 caractères.</p>
+                    <input id="champ-nom" name="nom" type="text" autocomplete="nickname" maxlength="30" required aria-describedby="aide-nom erreur-nom">
+                    <p class="champ__erreur" id="erreur-nom" aria-live="polite"></p>
+                  </div>
+                  <div class="cal-form__actions">
+                    <button class="bouton bouton--principal" type="submit">Enregistrer le nom</button>
+                    <p class="texte-doux" id="info-nom" role="status"></p>
+                  </div>
+                </form>
+              </div>
+
+              <div class="boutons">
+                <a class="bouton bouton--principal" href="calendrier.html">Mon calendrier</a>
+                <a class="bouton bouton--secondaire" href="contact.html#chat">Écrire au coach</a>
+                <button class="bouton-lien" type="button" id="deconnexion">Me déconnecter</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <footer class="pied">
+    <div class="wrap">
+      <div class="pied__grille">
+        <div>
+          <a class="logo" href="../index.html">Projet <span>HG</span></a>
+          <p class="texte-doux texte-court">Coaching musculation et running. L'entraînement s'adapte à ton profil, à ta morphologie et à ton sport.</p>
+          <p class="avertissement-sante"><strong>Avertissement santé :</strong> consulte un médecin avant de reprendre le sport, surtout en cas de douleur ou d'antécédents. Les contenus de ce site sont des conseils d'entraînement, pas des conseils médicaux.</p>
+        </div>
+        <nav aria-label="Pages du site">
+          <p class="pied__titre">Le site</p>
+          <ul>
+            <li><a href="quiz.html">Le QCM « Quel athlète es-tu ? »</a></li>
+            <li><a href="sports.html">Adapte ton entraînement à ton sport</a></li>
+            <li><a href="morpho.html">Morpho-anatomie</a></li>
+            <li><a href="guides.html">Guides Sèche et Prise de masse</a></li>
+            <li><a href="explosivite.html">Coaching Explosivité</a></li>
+          </ul>
+        </nav>
+        <div>
+          <p class="pied__titre">Contact</p>
+          <ul>
+            <li><a href="contact.html">Écrire au coach</a></li>
+            <li><a href="contact.html#chat">Réserver un coaching</a></li>
+            <li><a href="compte.html">Mon compte</a></li>
+            <li><a href="calendrier.html">Mon calendrier</a></li>
+          </ul>
+        </div>
+      </div>
+      <p class="pied__bas">© <span data-annee>2026</span> Projet HG. Police Big Shoulders sous licence OFL. Visuels créés pour Projet HG.</p>
+    </div>
+  </footer>
+
+  <script src="../js/main.js"></script>
+  <script src="../js/compte.js"></script>
+</body>
+</html>

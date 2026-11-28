@@ -62,6 +62,11 @@
 }
 
 /* --- Base ------------------------------------------------------------------ */
+/* Un élément marqué hidden reste caché, même si une règle lui donne un display. */
+[hidden] {
+  display: none !important;
+}
+
 *,
 *::before,
 *::after {
@@ -424,6 +429,38 @@ body.menu-ouvert {
     align-self: center;
     min-height: 44px;
     padding: 10px 20px;
+  }
+}
+
+/* Libellés du menu sur une seule ligne ; menu resserré sur les petits écrans de bureau. */
+@media (min-width: 1024px) {
+  .nav__lien,
+  .nav .bouton {
+    white-space: nowrap;
+  }
+}
+
+@media (min-width: 1024px) and (max-width: 1199px) {
+  .entete__barre {
+    gap: var(--espace-sm);
+  }
+
+  .nav {
+    gap: var(--espace-sm);
+  }
+
+  .nav__liste {
+    gap: 0;
+  }
+
+  .nav__lien {
+    padding: 0 7px;
+    font-size: 0.875rem;
+  }
+
+  .nav .bouton {
+    padding: 10px 14px;
+    font-size: 0.875rem;
   }
 }
 
@@ -1629,6 +1666,875 @@ body.menu-ouvert {
 
 .confirmation:focus {
   outline: none;
+}
+
+/* --- Avatar de profil (en haut à droite, ajouté par main.js) ----------------------- */
+.entete__barre .logo {
+  margin-right: auto;
+}
+
+.profil {
+  position: relative;
+  flex-shrink: 0;
+}
+
+.profil__bouton {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 2px solid var(--trait-fort);
+  border-radius: 50%;
+  background: var(--surface);
+  color: var(--texte-doux);
+  cursor: pointer;
+  transition: border-color var(--duree-rapide), background-color var(--duree-rapide);
+}
+
+.profil__bouton:hover {
+  background: var(--surface-2);
+}
+
+.profil__bouton:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* Connecté : contour orange et point vert. */
+.profil__bouton.est-connecte {
+  position: relative;
+  border-color: var(--accent);
+  color: var(--texte);
+}
+
+.profil__bouton.est-connecte::after {
+  content: "";
+  position: absolute;
+  right: -2px;
+  bottom: -2px;
+  width: 12px;
+  height: 12px;
+  border: 2px solid var(--fond);
+  border-radius: 50%;
+  background: var(--succes);
+}
+
+.profil__bouton svg,
+.profil__avatar-grand svg {
+  width: 26px;
+  height: 26px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+}
+
+.profil__image {
+  display: contents;
+}
+
+.profil__avatar-grand.profil__image {
+  display: inline-flex;
+  overflow: hidden;
+}
+
+.profil__bouton img,
+.profil__avatar-grand img {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.profil__bouton {
+  overflow: visible;
+}
+
+/* Nombre de messages non lus, sur l'avatar. */
+.profil__badge {
+  position: absolute;
+  top: -6px;
+  right: -8px;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 5px;
+  border: 2px solid var(--fond);
+  border-radius: 10px;
+  background: var(--erreur);
+  color: #ffffff;
+  font-size: 0.6875rem;
+  font-weight: 700;
+  line-height: 16px;
+  text-align: center;
+}
+
+.profil__messages {
+  color: var(--accent);
+  font-weight: 700;
+}
+
+.profil__panneau {
+  position: absolute;
+  top: calc(100% + 10px);
+  right: 0;
+  z-index: 101;
+  width: min(300px, calc(100vw - 2 * var(--gouttiere)));
+  padding: var(--espace-lg);
+  border: 1px solid var(--trait);
+  border-radius: var(--rayon-carte);
+  background: var(--fond);
+  box-shadow: 0 12px 32px rgba(17, 17, 17, 0.12);
+}
+
+.profil__panneau > div {
+  display: grid;
+  gap: var(--espace-md);
+}
+
+.profil__panneau p {
+  margin: 0;
+}
+
+.profil__panneau .bouton {
+  width: 100%;
+}
+
+.profil__panneau .bouton-lien {
+  justify-self: center;
+}
+
+.profil__titre {
+  font-weight: 700;
+}
+
+.profil__identite {
+  display: flex;
+  align-items: center;
+  gap: var(--espace-md);
+  min-width: 0;
+}
+
+.profil__identite > div {
+  min-width: 0;
+}
+
+.profil__avatar-grand {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 56px;
+  height: 56px;
+  border: 2px solid var(--accent);
+  border-radius: 50%;
+  background: var(--surface);
+}
+
+.profil__avatar-grand svg {
+  width: 32px;
+  height: 32px;
+}
+
+.profil__email {
+  color: var(--texte-doux);
+  overflow-wrap: anywhere;
+}
+
+/* --- Calendrier d'entraînement (pages/calendrier.html) ----------------------------- */
+.cal-invite {
+  max-width: 640px;
+}
+
+.cal-resume {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--espace-sm);
+  margin: 0 0 var(--espace-lg);
+}
+
+.cal-resume > div {
+  padding: var(--espace-md);
+  border-radius: var(--rayon-champ);
+  background: var(--fond);
+}
+
+.cal-resume dt {
+  color: var(--texte-doux);
+  font-size: 0.875rem;
+}
+
+.cal-resume dd {
+  margin: 0;
+  font-family: var(--police-affiche);
+  font-size: clamp(1.75rem, 6vw, 2.5rem);
+  font-weight: 700;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+}
+
+.cal-colonnes {
+  display: grid;
+  gap: var(--espace-lg);
+}
+
+@media (min-width: 1024px) {
+  .cal-colonnes {
+    grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+    align-items: start;
+  }
+
+  .cal-jour {
+    position: sticky;
+    top: calc(var(--hauteur-entete) + 72px);
+  }
+}
+
+.cal__barre {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--espace-md);
+}
+
+.cal__titre {
+  margin: 0;
+  font-size: clamp(1.75rem, 5vw, 2.5rem);
+  text-align: center;
+}
+
+.cal__fleche {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 2px solid var(--trait-fort);
+  border-radius: 50%;
+  background: var(--fond);
+  color: var(--texte);
+  cursor: pointer;
+}
+
+.cal__fleche:hover {
+  background: var(--surface-2);
+}
+
+.cal__fleche:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.cal__fleche svg {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.cal__aujourdhui {
+  display: flex;
+  width: fit-content;
+  margin: var(--espace-xs) auto var(--espace-md);
+}
+
+.cal__semaine,
+.cal__grille {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 4px;
+}
+
+.cal__semaine {
+  margin-bottom: 4px;
+  color: var(--texte-doux);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  text-align: center;
+}
+
+.cal__jour {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  aspect-ratio: 1;
+  min-height: 44px;
+  padding: 2px;
+  border: 2px solid transparent;
+  border-radius: var(--rayon-champ);
+  background: var(--fond);
+  color: var(--texte);
+  font: inherit;
+  cursor: pointer;
+}
+
+.cal__jour:hover {
+  border-color: var(--trait-fort);
+}
+
+.cal__jour:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.cal__numero {
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Jour d'entraînement : fond de la couleur du type de séance. */
+.cal__jour.a-seance {
+  background: var(--couleur-jour);
+  color: #ffffff;
+}
+
+.cal__km {
+  font-size: 0.6875rem;
+  font-weight: 600;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.cal__pastilles {
+  display: flex;
+  gap: 2px;
+}
+
+.cal__pastilles span {
+  width: 9px;
+  height: 9px;
+  border: 1px solid #ffffff;
+  border-radius: 50%;
+}
+
+.cal__jour.est-aujourdhui .cal__numero {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+}
+
+.cal__jour[aria-pressed="true"] {
+  border-color: var(--texte);
+  box-shadow: 0 0 0 2px var(--fond), 0 0 0 4px var(--texte);
+}
+
+.cal__legende {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--espace-sm) var(--espace-md);
+  margin: var(--espace-lg) 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.875rem;
+}
+
+.cal__legende li {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.cal__pastille {
+  width: 14px;
+  height: 14px;
+  border-radius: 4px;
+}
+
+.cal-jour:focus {
+  outline: none;
+}
+
+.cal-jour__titre {
+  font-size: clamp(1.75rem, 5vw, 2.25rem);
+}
+
+.cal-jour__liste {
+  display: grid;
+  gap: var(--espace-sm);
+  margin: 0 0 var(--espace-md);
+  padding: 0;
+  list-style: none;
+}
+
+.cal-jour__seance {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--espace-sm);
+  padding: var(--espace-sm) var(--espace-md);
+  border-left: 6px solid var(--couleur-jour);
+  border-radius: var(--rayon-champ);
+  background: var(--fond);
+}
+
+.cal-jour__seance p {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.cal-jour__type {
+  font-weight: 700;
+}
+
+.cal-jour__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 var(--espace-md);
+}
+
+.cal-form {
+  gap: var(--espace-md);
+  padding-top: var(--espace-md);
+  border-top: 1px solid var(--trait);
+}
+
+.cal-form h3 {
+  margin: 0;
+}
+
+.cal-form__ligne {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  gap: var(--espace-md);
+}
+
+.cal-form__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--espace-md);
+}
+
+/* --- Chat avec le coach (pages/contact.html) ----------------------------------------- */
+.chat {
+  display: grid;
+  gap: var(--espace-lg);
+  max-width: 820px;
+}
+
+.chat--admin {
+  max-width: none;
+}
+
+@media (min-width: 1024px) {
+  .chat--admin {
+    grid-template-columns: minmax(260px, 340px) minmax(0, 1fr);
+    align-items: start;
+  }
+}
+
+.chat__fil,
+.chat__boite {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--trait);
+  border-radius: var(--rayon-carte);
+  background: var(--fond);
+  overflow: hidden;
+}
+
+.chat__boite-titre {
+  margin: 0;
+  padding: var(--espace-md) var(--espace-lg);
+  border-bottom: 1px solid var(--trait);
+  font-size: 1.5rem;
+}
+
+.chat__boite > .texte-doux {
+  margin: 0;
+  padding: var(--espace-lg);
+}
+
+.chat__conversations {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  max-height: 70vh;
+  overflow-y: auto;
+}
+
+.chat__conversation {
+  display: flex;
+  align-items: center;
+  gap: var(--espace-md);
+  width: 100%;
+  min-height: 64px;
+  padding: var(--espace-sm) var(--espace-lg);
+  border: 0;
+  border-bottom: 1px solid var(--trait);
+  background: transparent;
+  color: var(--texte);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.chat__conversation:hover {
+  background: var(--surface);
+}
+
+.chat__conversation[aria-current="true"] {
+  background: var(--accent-teinte);
+  box-shadow: inset 4px 0 0 var(--accent);
+}
+
+.chat__conversation:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: -3px;
+}
+
+.chat__conversation-texte {
+  display: grid;
+  flex: 1;
+  min-width: 0;
+}
+
+.chat__conversation-ligne {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--espace-sm);
+}
+
+.chat__conversation-ligne strong {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.chat__conversation-date {
+  flex-shrink: 0;
+  color: var(--texte-doux);
+  font-size: 0.8125rem;
+}
+
+.chat__conversation-apercu {
+  overflow: hidden;
+  color: var(--texte-doux);
+  font-size: 0.875rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.chat__conversation.a-non-lus .chat__conversation-apercu {
+  color: var(--texte);
+  font-weight: 600;
+}
+
+.chat__non-lus {
+  flex-shrink: 0;
+  min-width: 22px;
+  height: 22px;
+  padding: 0 6px;
+  border-radius: 11px;
+  background: var(--accent);
+  color: var(--sur-accent);
+  font-size: 0.75rem;
+  font-weight: 700;
+  line-height: 22px;
+  text-align: center;
+}
+
+.chat__entete {
+  display: flex;
+  align-items: center;
+  gap: var(--espace-md);
+  padding: var(--espace-md) var(--espace-lg);
+  border-bottom: 1px solid var(--trait);
+}
+
+.chat__entete p {
+  margin: 0;
+}
+
+.chat__interlocuteur {
+  font-weight: 700;
+}
+
+.chat__sous-titre {
+  font-size: 0.875rem;
+  overflow-wrap: anywhere;
+}
+
+.chat__avatar {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  overflow: hidden;
+  border: 2px solid var(--accent);
+  border-radius: 50%;
+  background: var(--surface);
+  color: var(--texte-doux);
+}
+
+.chat__avatar--petit {
+  width: 40px;
+  height: 40px;
+  border-color: var(--trait-fort);
+}
+
+.chat__avatar svg {
+  width: 60%;
+  height: 60%;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+}
+
+.chat__avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.chat__messages {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  height: min(60vh, 560px);
+  min-height: 280px;
+  padding: var(--espace-lg);
+  overflow-y: auto;
+  background: var(--surface);
+}
+
+.chat__messages:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: -3px;
+}
+
+.chat__vide {
+  margin: auto;
+  max-width: 40ch;
+  text-align: center;
+}
+
+.chat__jour {
+  align-self: center;
+  margin: var(--espace-sm) 0;
+  color: var(--texte-doux);
+  font-size: 0.8125rem;
+  font-weight: 600;
+}
+
+.chat__jour::first-letter {
+  text-transform: uppercase;
+}
+
+.chat__bulle {
+  align-self: flex-start;
+  max-width: min(80%, 520px);
+  padding: 10px 14px 6px;
+  border-radius: 18px 18px 18px 4px;
+  background: var(--fond);
+  border: 1px solid var(--trait);
+}
+
+.chat__bulle--moi {
+  align-self: flex-end;
+  border-color: var(--accent);
+  border-radius: 18px 18px 4px 18px;
+  background: var(--accent);
+  color: var(--sur-accent);
+}
+
+.chat__bulle p {
+  margin: 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.chat__bulle time {
+  display: block;
+  margin-top: 2px;
+  font-size: 0.6875rem;
+  text-align: right;
+  opacity: 0.8;
+}
+
+.chat__lu {
+  align-self: flex-end;
+  margin: 0;
+  color: var(--texte-doux);
+  font-size: 0.75rem;
+}
+
+.chat__saisie {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  gap: var(--espace-sm);
+  padding: var(--espace-md);
+  border-top: 1px solid var(--trait);
+}
+
+.chat__saisie textarea {
+  width: 100%;
+  min-height: 48px;
+  max-height: 200px;
+  padding: 12px 16px;
+  border: 2px solid var(--trait-fort);
+  border-radius: 24px;
+  background: var(--fond);
+  color: var(--texte);
+  font: inherit;
+  line-height: 1.4;
+  resize: none;
+}
+
+.chat__saisie textarea:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+  border-color: var(--accent);
+}
+
+.chat__envoyer {
+  padding-inline: 20px;
+}
+
+.chat__erreur {
+  grid-column: 1 / -1;
+}
+
+/* --- Profil : photo et nom (pages/compte.html) ------------------------------------- */
+.profil-edition {
+  display: grid;
+  gap: var(--espace-lg);
+  margin-top: var(--espace-lg);
+  padding-top: var(--espace-lg);
+  border-top: 1px solid var(--trait);
+}
+
+.profil-edition__photo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--espace-lg);
+}
+
+.profil-edition__apercu {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 112px;
+  height: 112px;
+  overflow: hidden;
+  border: 2px solid var(--trait-fort);
+  border-radius: 50%;
+  background: var(--fond);
+  color: var(--texte-doux);
+}
+
+.profil-edition__apercu svg {
+  width: 60px;
+  height: 60px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+}
+
+.profil-edition__apercu img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.profil-edition__actions {
+  display: grid;
+  justify-items: start;
+  gap: var(--espace-sm);
+}
+
+.profil-edition__actions label {
+  cursor: pointer;
+}
+
+.profil-edition__aide {
+  margin: 0;
+  font-size: 0.875rem;
+}
+
+/* Le champ fichier est caché : son focus clavier s'affiche sur le libellé-bouton. */
+.visuellement-cache:focus-visible + label {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* --- Mon compte (connexion, inscription, code) ------------------------------------ */
+.compte {
+  max-width: 560px;
+}
+
+.compte__bascule {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--espace-sm);
+  margin-top: var(--espace-lg);
+}
+
+/* Bouton d'action secondaire présenté comme un lien (changement de vue). */
+.bouton-lien {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--accent);
+  font: inherit;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  cursor: pointer;
+}
+
+.bouton-lien:hover {
+  color: var(--accent-fort);
+}
+
+.bouton-lien:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.bouton-lien:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.champ .champ__code {
+  max-width: 12ch;
+  font-size: 1.5rem;
+  letter-spacing: 0.3em;
+  font-variant-numeric: tabular-nums;
+}
+
+.alerte {
+  margin: 0 0 var(--espace-lg);
+  padding: var(--espace-md);
+  border: 2px solid var(--erreur);
+  border-radius: var(--rayon-champ);
+  background: var(--fond);
+  color: var(--erreur);
+  font-weight: 600;
 }
 
 /* --- Témoignages (placeholders) --------------------------------------------------- */

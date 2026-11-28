@@ -32,9 +32,13 @@ l'entraînement à son sport.
 | F4 | Guides | `pages/guides.html` | Guide Sèche et Guide Prise de masse avec couvertures Canvas Design ; public, contenu, durée, prix (placeholder), bouton d'achat (lien fictif identifiable) |
 | F5 | Coaching Explosivité | `pages/explosivite.html` | Le « moment X » (départ de sprint, saut, changement de direction, plongeon) ; volet salle (pliométrie, balistique, vitesse sous charge) et volet hors salle (sprint, piscine, terrain) avec une séance type chacun ; bouton « Réserver un coaching » |
 | F6 | Adaptation à ton sport (mise en avant) | `pages/sports.html`, `js/sports.js`, `js/data/sports-data.js` | Bandeau ou bouton vers la page sur toutes les pages ; choix du sport : running, football, rugby, natation, basket, sports de combat, tennis, autre ; pour chaque sport : qualités prioritaires, erreurs fréquentes, semaine type musculation + pratique |
-| F7 | Contact / Réservation | `pages/contact.html`, `js/contact.js` | Formulaire nom, email, sport, objectif, message ; validation côté client (email invalide refusé, erreur sous le champ) ; message de confirmation après envoi ; pas de backend |
+| F7 | Contact / Réservation | `pages/contact.html`, `js/chat.js` | Chat avec l'administrateur « Projet HG » à la place du formulaire mail (voir F13) ; visiteur non connecté : invitation à se connecter ou créer un compte |
 | F8 | SEO et citations IA | toutes les pages, `robots.txt`, `sitemap.xml`, `llms.txt` | `<title>` ≤ 60 caractères, meta description ≤ 155, un seul h1, hiérarchie des titres, Open Graph, données structurées schema.org (Organization, FAQPage, Product, Service), FAQ structurées |
 | F9 | Outillage interne | `.claude/`, `outils/dashboard/`, `.githooks/` | Status line jour / semaine ; tableau de bord rafraîchi toutes les 5 s ; hook git qui refuse un commit sans `ETAT_PROJET.md` |
+| F10 | Comptes utilisateurs | `pages/compte.html`, `js/compte.js`, `js/main.js` (avatar), `serveur/serveur.py` | Inscription email + mot de passe (8 caractères min.) ; code à 6 chiffres envoyé par mail (10 min, 5 essais, renvoi après 1 min) ; connexion email + mot de passe ; mot de passe haché (scrypt), jamais en clair ; un fichier par compte dans `serveur/donnees/utilisateurs/`, hors git ; avatar vide en haut à droite de chaque page : non connecté → « Se connecter » et « Créer un compte », connecté → mail, « Mon compte » et « Me déconnecter » |
+| F11 | Calendrier d'entraînement | `pages/calendrier.html`, `js/calendrier.js`, `js/data/seances-data.js`, `serveur/serveur.py` | Réservé aux comptes connectés ; grille du mois (lundi en premier), mois précédent / suivant, retour à aujourd'hui, flèches du clavier ; ajout, modification et suppression d'une séance (type, distance en km pour course, vélo, natation, durée, note) ; jour coloré selon le type de séance, pastilles si plusieurs types ; résumé du mois (séances, km, temps) ; enregistré côté serveur (`serveur/donnees/calendriers/`) et retrouvé à chaque connexion |
+| F12 | Profil : nom et photo | `pages/compte.html`, `js/compte.js`, `js/main.js`, `serveur/serveur.py` | Nom d'utilisateur modifiable (2 à 30 caractères, « Projet HG » interdit) ; photo importée (JPEG, PNG, WebP), recadrée en carré 256 × 256 dans le navigateur, retirable ; la photo remplace la silhouette de l'avatar en haut à droite |
+| F13 | Chat avec l'administrateur | `pages/contact.html`, `js/chat.js`, `serveur/serveur.py` | Tout utilisateur connecté écrit à « Projet HG » (questions, coaching, entraînements) ; l'admin se connecte avec l'identifiant « Projet HG », voit la liste des conversations (nom, photo, dernier message, non lus) et répond ; séparateurs de jour, heure, « Lu » ; nouveaux messages vérifiés toutes les 5 s sur la page, pastille de non-lus sur l'avatar ; conversations enregistrées par utilisateur côté serveur |
 
 ## 5. Contraintes techniques
 
@@ -48,7 +52,8 @@ l'entraînement à son sport.
 - Accessibilité WCAG AA : contrastes, `alt`, labels visibles, focus visible, cibles de 44 px.
 - Animations légères, désactivées avec `prefers-reduced-motion`.
 - Code commenté en français ; chaque fichier complet.
-- Le site fonctionne ouvert via `python3 -m http.server 8000` depuis `project-hg/`.
+- Le site fonctionne ouvert via `python3 -m http.server 8000` depuis `project-hg/`, sauf les comptes et le
+  calendrier, qui demandent `python3 serveur/serveur.py` (Python standard, sans dépendance).
 
 ## 6. Charte graphique
 
@@ -96,3 +101,9 @@ SEO Audit, AI SEO, Caveman, Find Skills, Diagram Design. Image-to-Code : URL à 
 - Passage au fond blanc et texte noir, sobre et épuré (28/11/2026), puis blanc cassé `#f4f3ef` moins éblouissant ; accent orange brûlé `#b13a0a` pour garder le contraste AA.
 - Boutons en pilule (DESIGN.md) malgré la réserve d'anti-slop R-11 : à confirmer par le propriétaire.
 - Domaine placeholder `https://www.projet-hg.example` à remplacer avant la mise en ligne.
+- Comptes et calendrier (28/11/2026) : petit serveur Python sans dépendance plutôt qu'un service externe ;
+  inscription vérifiée par code mail, connexion ensuite par mot de passe ; données dans des fichiers JSON
+  par utilisateur, exclus de git ; sessions de 7 jours qui survivent au redémarrage du serveur.
+- Chat et profil (28/11/2026) : le formulaire mail de la page Contact est remplacé par un chat avec
+  l'administrateur « Projet HG » ; mot de passe admin jamais écrit dans le code (création par
+  `--creer-admin`, stockage haché) ; rafraîchissement par interrogation toutes les 5 s, sans WebSocket.

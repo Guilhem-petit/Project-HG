@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mon calendrier d'entraînement | Projet HG</title>
+  <meta name="description" content="Note tes séances jour après jour : course, musculation, vélo, natation. Retrouve ton calendrier à chaque connexion.">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#f4f3ef">
+  <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="../assets/fonts/big-shoulders-bold.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+  <a class="lien-evitement" href="#contenu">Aller au contenu</a>
+
+  <header class="entete">
+    <div class="wrap entete__barre">
+      <a class="logo" href="../index.html" aria-label="Projet HG, accueil">Projet <span>HG</span></a>
+      <button class="burger" type="button" aria-expanded="false" aria-controls="menu-principal" aria-label="Ouvrir le menu">
+        <span class="burger__icone" aria-hidden="true"></span>
+        <span class="burger__texte" aria-hidden="true">Menu</span>
+      </button>
+      <nav class="nav" id="menu-principal" aria-label="Navigation principale">
+        <ul class="nav__liste">
+          <li><a class="nav__lien" href="quiz.html">Le QCM</a></li>
+          <li><a class="nav__lien" href="sports.html">Ton sport</a></li>
+          <li><a class="nav__lien" href="morpho.html">Morpho</a></li>
+          <li><a class="nav__lien" href="guides.html">Guides</a></li>
+          <li><a class="nav__lien" href="explosivite.html">Explosivité</a></li>
+          <li><a class="nav__lien" href="calendrier.html" aria-current="page">Calendrier</a></li>
+          <li><a class="nav__lien" href="contact.html">Contact</a></li>
+        </ul>
+        <a class="bouton bouton--principal" href="quiz.html">Trouve ton profil</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="decalage-entete">
+    <div class="bandeau-sport">
+      <div class="wrap">
+        <p>Football, natation, combat… ton sport change tout.</p>
+        <a href="sports.html">Adapte ton entraînement à ton sport</a>
+      </div>
+    </div>
+
+    <main id="contenu">
+      <section class="hero hero--page" aria-labelledby="titre-page">
+        <div class="wrap">
+          <div>
+            <p class="surtitre" data-entree>Mon calendrier</p>
+            <h1 id="titre-page" data-entree="2">Ton carnet d'entraînement</h1>
+            <p class="chapeau" data-entree="3">Note chaque séance le jour où tu la fais : footing, muscu, vélo, natation. Tes jours d'entraînement se colorent et tu vois ta régularité d'un coup d'œil.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section section--surface" aria-label="Calendrier d'entraînement">
+        <div class="wrap">
+          <p class="texte-doux" id="cal-chargement" role="status">Chargement de ton calendrier…</p>
+
+          <!-- Non connecté (ou serveur indisponible) -->
+          <div class="carte cal-invite" id="cal-deconnecte" hidden>
+            <h2>Connecte-toi pour remplir ton calendrier</h2>
+            <p id="cal-deconnecte-texte">Ton calendrier est lié à ton compte : tu le retrouves à chaque connexion, sur ton téléphone comme sur ton ordinateur.</p>
+            <div class="boutons">
+              <a class="bouton bouton--principal" href="compte.html">Se connecter</a>
+              <a class="bouton bouton--secondaire" href="compte.html#inscription">Créer un compte</a>
+            </div>
+          </div>
+
+          <!-- Connecté -->
+          <div id="cal-contenu" hidden>
+            <dl class="cal-resume" aria-label="Résumé du mois affiché">
+              <div><dt>Séances</dt><dd id="resume-seances">0</dd></div>
+              <div><dt>Kilomètres</dt><dd id="resume-km">0</dd></div>
+              <div><dt>Temps d'entraînement</dt><dd id="resume-duree">0 min</dd></div>
+            </dl>
+
+            <div class="cal-colonnes">
+              <div class="cal">
+                <div class="cal__barre">
+                  <button class="cal__fleche" type="button" id="mois-precedent" aria-label="Mois précédent">
+                    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M15 5l-7 7 7 7"/></svg>
+                  </button>
+                  <h2 class="cal__titre" id="mois-titre" aria-live="polite"></h2>
+                  <button class="cal__fleche" type="button" id="mois-suivant" aria-label="Mois suivant">
+                    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 5l7 7-7 7"/></svg>
+                  </button>
+                </div>
+                <button class="bouton-lien cal__aujourdhui" type="button" id="aller-aujourdhui">Revenir à aujourd'hui</button>
+
+                <div class="cal__semaine" aria-hidden="true">
+                  <span>Lun</span><span>Mar</span><span>Mer</span><span>Jeu</span><span>Ven</span><span>Sam</span><span>Dim</span>
+                </div>
+                <!-- Jours du mois, générés par js/calendrier.js. Flèches du clavier pour se déplacer. -->
+                <div class="cal__grille" id="cal-grille" role="group" aria-labelledby="mois-titre"></div>
+
+                <ul class="cal__legende" id="cal-legende" aria-label="Légende des couleurs"></ul>
+              </div>
+
+              <!-- Détail du jour sélectionné -->
+              <div class="carte cal-jour" id="cal-jour" tabindex="-1" aria-labelledby="jour-titre">
+                <h2 class="cal-jour__titre" id="jour-titre"></h2>
+                <ul class="cal-jour__liste" id="jour-liste"></ul>
+                <p class="texte-doux" id="jour-vide">Aucune séance ce jour-là.</p>
+
+                <form class="formulaire cal-form" id="formulaire-seance" novalidate>
+                  <h3 id="form-titre">Ajouter une séance</h3>
+                  <div class="champ">
+                    <label for="seance-type">Type de séance</label>
+                    <select id="seance-type" name="type" required aria-describedby="erreur-seance-type"></select>
+                    <p class="champ__erreur" id="erreur-seance-type" aria-live="polite"></p>
+                  </div>
+                  <div class="cal-form__ligne">
+                    <div class="champ" id="champ-distance">
+                      <label for="seance-distance">Distance (km)</label>
+                      <input id="seance-distance" name="distance" type="text" inputmode="decimal" autocomplete="off" placeholder="ex. 8,5" aria-describedby="erreur-seance-distance">
+                      <p class="champ__erreur" id="erreur-seance-distance" aria-live="polite"></p>
+                    </div>
+                    <div class="champ">
+                      <label for="seance-duree">Durée (min)</label>
+                      <input id="seance-duree" name="duree" type="text" inputmode="numeric" autocomplete="off" placeholder="ex. 45" aria-describedby="erreur-seance-duree">
+                      <p class="champ__erreur" id="erreur-seance-duree" aria-live="polite"></p>
+                    </div>
+                  </div>
+                  <div class="champ">
+                    <label for="seance-note">Note (facultatif)</label>
+                    <input id="seance-note" name="note" type="text" maxlength="300" autocomplete="off" placeholder="ex. fractionné 6 × 400 m" aria-describedby="erreur-seance-note">
+                    <p class="champ__erreur" id="erreur-seance-note" aria-live="polite"></p>
+                  </div>
+                  <p class="champ__erreur" id="erreur-seance" role="alert"></p>
+                  <div class="cal-form__actions">
+                    <button class="bouton bouton--principal" type="submit" id="bouton-enregistrer">Ajouter la séance</button>
+                    <button class="bouton-lien" type="button" id="annuler-modification" hidden>Annuler la modification</button>
+                  </div>
+                </form>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <footer class="pied">
+    <div class="wrap">
+      <div class="pied__grille">
+        <div>
+          <a class="logo" href="../index.html">Projet <span>HG</span></a>
+          <p class="texte-doux texte-court">Coaching musculation et running. L'entraînement s'adapte à ton profil, à ta morphologie et à ton sport.</p>
+          <p class="avertissement-sante"><strong>Avertissement santé :</strong> consulte un médecin avant de reprendre le sport, surtout en cas de douleur ou d'antécédents. Les contenus de ce site sont des conseils d'entraînement, pas des conseils médicaux.</p>
+        </div>
+        <nav aria-label="Pages du site">
+          <p class="pied__titre">Le site</p>
+          <ul>
+            <li><a href="quiz.html">Le QCM « Quel athlète es-tu ? »</a></li>
+            <li><a href="sports.html">Adapte ton entraînement à ton sport</a></li>
+            <li><a href="morpho.html">Morpho-anatomie</a></li>
+            <li><a href="guides.html">Guides Sèche et Prise de masse</a></li>
+            <li><a href="explosivite.html">Coaching Explosivité</a></li>
+          </ul>
+        </nav>
+        <div>
+          <p class="pied__titre">Contact</p>
+          <ul>
+            <li><a href="contact.html">Écrire au coach</a></li>
+            <li><a href="contact.html#chat">Réserver un coaching</a></li>
+            <li><a href="compte.html">Mon compte</a></li>
+            <li><a href="calendrier.html">Mon calendrier</a></li>
+          </ul>
+        </div>
+      </div>
+      <p class="pied__bas">© <span data-annee>2026</span> Projet HG. Police Big Shoulders sous licence OFL. Visuels créés pour Projet HG.</p>
+    </div>
+  </footer>
+
+  <script src="../js/main.js"></script>
+  <script src="../js/data/seances-data.js"></script>
+  <script src="../js/calendrier.js"></script>
+</body>
+</html>

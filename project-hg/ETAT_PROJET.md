@@ -1,15 +1,24 @@
 # État du projet HG
 
 **Dernière mise à jour : 28/11/2026**
-**Commit : `feat: moniteur des agents et des tokens dans le terminal`**
-Résumé : ajout de `outils/moniteur.py`, à lancer dans un second terminal à côté de Claude Code :
-jauges de tokens jour / semaine et activité de chaque agent en temps réel (rafraîchi toutes les
-2 secondes, données des hooks). Mode d'emploi dans le README.
+**Commit : `feat: comptes, calendrier, profil (nom et photo) et chat avec le coach`**
+Résumé : ajout de la page `pages/compte.html` (inscription, code à 6 chiffres reçu par mail,
+connexion, déconnexion) et d'un petit serveur Python sans dépendance, `serveur/serveur.py`.
+Un fichier par compte dans `serveur/donnees/utilisateurs/<email>.json`, mot de passe haché
+(scrypt), dossier exclu de git. Mode d'emploi dans `serveur/README.md`.
+Avatar de profil vide en haut à droite de chaque page (`js/main.js`) : un clic ouvre un panneau
+qui invite à se connecter, ou affiche le mail du compte connecté avec la déconnexion.
+Nouvel onglet **Calendrier** (`pages/calendrier.html`) : chaque utilisateur note ses séances (type,
+km, durée, note), les jours se colorent selon le type, résumé du mois ; enregistré par compte dans
+`serveur/donnees/calendriers/`. Les sessions survivent désormais au redémarrage du serveur.
+Profil : nom d'utilisateur et photo importée (visible dans l'avatar). Page Contact : chat avec
+l'administrateur « Projet HG » à la place du formulaire mail ; l'admin voit toutes les conversations
+et répond ; pastille de messages non lus sur l'avatar.
 
 ## Avancement global
 
-<!-- avancement: 24/24 -->
-`[████████████████████████] 100 %` (24 fonctionnalités terminées sur 24)
+<!-- avancement: 28/28 -->
+`[████████████████████████████] 100 %` (28 fonctionnalités terminées sur 28)
 
 ## ✅ Fonctionnalités terminées
 
@@ -37,10 +46,14 @@ jauges de tokens jour / semaine et activité de chaque agent en temps réel (raf
 22. **Contact / Réservation** : `pages/contact.html`, `js/contact.js` (validation, erreurs sous les champs, confirmation)
 23. **SEO et citations IA** : balises de toutes les pages, JSON-LD, `robots.txt`, `sitemap.xml`, `llms.txt`, `docs/seo/rapport-seo.md`
 24. **Validation QA, zéro bloquant** : `docs/qa/rapport-qa.md`, `docs/qa/captures/` (21 captures + résultat du QCM + menu)
+25. **Comptes utilisateurs et avatar de profil** : `pages/compte.html`, `js/compte.js`, `js/main.js` (avatar), `serveur/serveur.py`, `serveur/README.md` (parcours serveur testé en entier ; avatar testé dans Chrome sans écran dans les deux états ; règle CSS globale `[hidden]` ajoutée)
+26. **Calendrier d'entraînement** : `pages/calendrier.html`, `js/calendrier.js`, `js/data/seances-data.js`, routes `/api/seances…` de `serveur/serveur.py` (testé dans Chrome : ajout, modification, suppression, clavier, changement de mois, 375 / 1024 / 1280 px, persistance après redémarrage)
+27. **Profil : nom et photo** : `pages/compte.html`, `js/compte.js`, `js/main.js`, routes `/api/profil…` et `/api/photo` (testé dans Chrome : nom refusé « Projet HG », import d'une image PNG recadrée, avatar mis à jour)
+28. **Chat avec l'administrateur** : `pages/contact.html`, `js/chat.js` (remplace `js/contact.js`), routes `/api/messages…` et `/api/conversations`, compte admin créé par `--creer-admin` (testé dans Chrome : échange utilisateur ↔ admin, non-lus, « Lu », 375 / 1280 px ; contrôles d'accès vérifiés)
 
 ## 🚧 En cours
 
-- Rien : les 24 fonctionnalités prévues sont terminées.
+- Rien : les 28 fonctionnalités prévues sont terminées.
 
 ## ⏳ Reste à faire (par ordre de priorité)
 
@@ -49,6 +62,9 @@ jauges de tokens jour / semaine et activité de chaque agent en temps réel (raf
 2. **Renseigner les prix et liens d'achat** (`PRIX_GUIDE_*`, `LIEN_ACHAT_GUIDE_*`), puis ajouter `offers`
    aux données Product de `pages/guides.html`.
 3. **Brancher l'envoi du formulaire** (service d'email ou backend) et renseigner `EMAIL_CONTACT`.
+   Le serveur `serveur/serveur.py` sait déjà envoyer des mails (SMTP) : réutilisable pour le contact.
+   **Comptes** : configurer le SMTP (`HG_SMTP_*`, voir `serveur/README.md`), choisir un hébergeur Python
+   avec HTTPS, puis passer la page compte en revue QA dans un navigateur réel.
 4. **Publier de vrais témoignages** (avec accord) à la place des 3 placeholders de l'accueil.
 5. **Trancher le conflit « pilules »** : DESIGN.md impose des boutons et puces en pilule, anti-slop
    (R-11) déconseille de tout arrondir ainsi. DESIGN.md a été suivi (ordre de priorité demandé) ;
