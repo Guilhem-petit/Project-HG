@@ -1,16 +1,16 @@
 # État du projet HG
 
 **Dernière mise à jour : 28/11/2026**
-**Commit : `feat: ajoute le contenu sportif`**
-Résumé : phase 1, étape 2 (coach-expert, niveau L, opus / effort élevé). Tout le contenu sportif est
-dans `js/data/` : QCM (10 questions, 4 profils, grille équilibrée à 29 points max par profil),
-8 fiches sport, outil morpho (6 critères, 4 exercices, 20 variantes), et les textes des guides,
-de l'explosivité et de la FAQ dans `docs/contenu/guides-explosivite.md`.
+**Commit : `feat: ajoute le design system et les visuels`**
+Résumé : phase 1, étape 3 (designer-ui). `DESIGN.md` fusionne le design system généré par
+UI UX Pro Max, le DESIGN.md « nike » d'Awesome DESIGN.md (inversé en fond sombre) et la charte du
+projet. `css/style.css` porte tous les composants. Les 8 visuels sont créés avec Canvas Design
+(philosophie « Trajectoire »), la police d'affiche est auto-hébergée.
 
 ## Avancement global
 
-<!-- avancement: 12/24 -->
-`[████████████░░░░░░░░░░░░] 50 %` (12 fonctionnalités terminées sur 24)
+<!-- avancement: 15/24 -->
+`[███████████████░░░░░░░░░] 63 %` (15 fonctionnalités terminées sur 24)
 
 ## ✅ Fonctionnalités terminées
 
@@ -26,10 +26,13 @@ de l'explosivité et de la FAQ dans `docs/contenu/guides-explosivite.md`.
 10. **Contenu du QCM** : `js/data/quiz-data.js` (chaque profil peut gagner : vérifié sur 200 000 parcours aléatoires, 22 à 28 % chacun)
 11. **Contenu des 8 sports** : `js/data/sports-data.js`
 12. **Contenu morpho-anatomie et guides** : `js/data/morpho-data.js`, `docs/contenu/guides-explosivite.md`
+13. **Design system** : `DESIGN.md`, `css/style.css`, `assets/fonts/` (Big Shoulders, OFL)
+14. **Structure des pages** : `docs/structure-pages.md`
+15. **Visuels Canvas Design** : `assets/img/` (hero, 4 profils, 2 couvertures, Open Graph, favicon), `docs/visuels/` (philosophie, PDF des couvertures), générateur `outils/visuels/generer.py`
 
 ## 🚧 En cours
 
-- Étape 3 : `DESIGN.md`, `css/style.css`, visuels Canvas Design (designer-ui)
+- Étape 4 : HTML et JavaScript des 7 pages (dev-frontend)
 
 ## ⏳ Reste à faire (par ordre de priorité)
 
@@ -97,6 +100,19 @@ de l'explosivité et de la FAQ dans `docs/contenu/guides-explosivite.md`.
   `.claude/token-budget.json` selon ton usage réel.
 - **Tableau de bord** : il ne peut pas lire `~/.claude` depuis le navigateur ; la status line écrit
   donc un résumé dans `outils/dashboard/tokens.json`.
+- **Design** : DESIGN.md part du design system UI UX Pro Max (pattern Hero + preuve sociale + CTA,
+  Dark Mode OLED, orange) et de `design-md/nike` (affiche en capitales, CTA pilule, cartes plates).
+  Le vert d'accent proposé par UI UX Pro Max est retiré (une seule couleur d'accent demandée).
+  Inter (Google Fonts) est remplacée : titres en Big Shoulders Bold (OFL, fournie avec Canvas Design,
+  auto-hébergée en woff2 de 20 Ko), texte en polices système. Aucune ressource externe.
+- **Taste Skill** : son kit complet (assets, photos via recherche en ligne, effets) n'est pas copié ;
+  ses règles maison sont appliquées (bords égaux, une action par écran, entrée du hero, survols,
+  aucune légende sous les visuels, pas d'apparition au défilement). Ses règles « pages sombres
+  réservées à la tech » cèdent devant DESIGN.md (ordre de priorité demandé).
+- **Visuels** : pas de photo (aucune fournie) ; 8 visuels abstraits Canvas Design générés par
+  `outils/visuels/generer.py` (Pillow). Les visuels de personnes restent des emplacements nommés.
+- **Étapes designer-ui et dev-frontend** : réalisées directement par la session principale en suivant
+  les fiches de ces agents (et inscrites au tableau de bord), pour garder le CSS et le HTML cohérents.
 - **QCM** : profil Force → guide Prise de masse ; Hybride → coaching Explosivité ; Endurance → page
   Sports ; Mobilité → guide Sèche. Égalité départagée dans l'ordre Hybride, Force, Endurance, Mobilité.
   La question du sport a 8 réponses (une par fiche sport). Durées : Sèche 8 semaines, Prise de masse 12.

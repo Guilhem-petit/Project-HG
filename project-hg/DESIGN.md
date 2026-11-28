@@ -1,0 +1,163 @@
+---
+version: 1.0
+name: Projet HG
+description: |
+  Site de coaching sportif sur fond sombre. Un seul accent orange vif, des titres d'affiche en
+  capitales condensées et très grasses, des boutons en pilule, des cartes plates sans ombre.
+  La typographie et les visuels Canvas Design portent l'énergie ; l'interface reste calme et lisible.
+sources:
+  - "UI UX Pro Max : pattern Hero + preuve sociale + CTA, style Dark Mode (OLED), orange énergique"
+  - "Awesome DESIGN.md : design-md/nike (contraste typographique extrême, CTA pilule, cartes plates, une action principale par écran), inversé en fond sombre"
+  - "Charte du projet : fond sombre, un seul accent vif, titres gras"
+priorite: "DESIGN.md > anti-slop > Taste Skill et autres skills"
+
+colors:
+  fond: "#0b0c0e"          # page
+  surface: "#15171b"       # cartes, panneaux
+  surface-2: "#1e2127"     # champs, pistes de progression, survol
+  trait: "#2a2e36"         # bordures fines (décoratives)
+  trait-fort: "#5a606b"    # bordures de champs (3:1 sur surface)
+  texte: "#f5f5f2"         # texte principal (18,6:1 sur fond)
+  texte-doux: "#b4b8bf"    # texte secondaire (9,8:1 sur fond, 8,9:1 sur surface)
+  accent: "#ff5a1f"        # orange vif : CTA, focus, éléments focaux (6,3:1 sur fond)
+  accent-fort: "#ff7a45"   # survol du CTA
+  sur-accent: "#0b0c0e"    # texte sur fond orange (6,3:1). Jamais de blanc sur orange (3,1:1).
+  accent-teinte: "rgba(255,90,31,0.12)"
+  succes: "#3ecf6e"        # validation de formulaire uniquement
+  erreur: "#ff6b6b"        # erreurs de formulaire uniquement (6,6:1 sur fond)
+
+typography:
+  affiche:   { fontFamily: "Big Shoulders (auto-hébergée, OFL)", weight: 700, size: "clamp(3rem, 11vw, 8.5rem)", lineHeight: 0.88, transform: uppercase, letterSpacing: "-0.01em" }
+  titre-1:   { fontFamily: "Big Shoulders", weight: 700, size: "clamp(2.5rem, 7vw, 5rem)", lineHeight: 0.92, transform: uppercase }
+  titre-2:   { fontFamily: "Big Shoulders", weight: 700, size: "clamp(2rem, 5vw, 3.5rem)", lineHeight: 0.95, transform: uppercase }
+  titre-3:   { fontFamily: "système sans", weight: 800, size: "1.25rem", lineHeight: 1.25 }
+  corps:     { fontFamily: "système sans", weight: 400, size: "1.0625rem (17px)", lineHeight: 1.6 }
+  petit:     { fontFamily: "système sans", weight: 500, size: "0.9375rem", lineHeight: 1.5 }
+  surtitre:  { fontFamily: "système sans", weight: 700, size: "0.8125rem", transform: uppercase, letterSpacing: "0.12em", couleur: accent }
+  bouton:    { fontFamily: "système sans", weight: 700, size: "1rem" }
+  pile-systeme: '"Helvetica Neue", "Segoe UI", Roboto, Arial, system-ui, sans-serif'
+
+rounded: { aucun: 0, carte: 16px, champ: 12px, pilule: 9999px }
+spacing: { xs: 4px, sm: 8px, md: 16px, lg: 24px, xl: 40px, xxl: 64px, section: "clamp(64px, 10vw, 128px)" }
+layout: { conteneur: 1200px, gouttiere: "16px mobile, 24px tablette, 32px bureau", ruptures: [768px, 1024px] }
+motion: { rapide: 150ms, normal: 250ms, entree: 600ms, courbe: "cubic-bezier(.2,.7,.2,1)" }
+---
+
+# DESIGN.md : Projet HG
+
+Référence visuelle unique de tous les agents. En cas de conflit : **DESIGN.md > anti-slop > les
+autres skills** (Taste Skill, UI UX Pro Max…).
+
+## 1. Intention
+
+Le site parle à quelqu'un qui reprend le sport comme à un athlète confirmé. Il doit donner envie
+de bouger sans crier. L'énergie vient de **deux choses seulement** : des titres d'affiche immenses
+en capitales condensées, et un orange vif utilisé avec parcimonie. Tout le reste est calme : fond
+presque noir, texte clair, cartes plates, beaucoup d'espace.
+
+Pourquoi un fond sombre (règle anti-slop « Dark Mode Default ») : c'est la charte demandée par le
+propriétaire du projet, et elle sert le registre « salle de sport le soir, chrono, effort ».
+Le site n'a qu'un thème ; il est vérifié en entier.
+
+## 2. Couleurs
+
+- **Un seul accent : l'orange `#ff5a1f`.** Il sert au bouton principal, à l'anneau de focus, au
+  surtitre des sections, à la barre de progression du QCM et à un seul élément focal par écran.
+  Jamais en grand aplat de fond de section, sauf le bloc « Adapte ton entraînement à ton sport »
+  (le plus visible de l'accueil) et le bandeau sport, qui sont la signature de la marque.
+- Texte sur orange : toujours `sur-accent` (`#0b0c0e`). Jamais de blanc sur orange.
+- Le vert et le rouge ne servent qu'aux états de formulaire (validé / erreur), avec un texte en plus
+  de la couleur.
+- Pas de dégradé violet ou bleu, pas de verre dépoli, pas de lueur. Une seule lueur tolérée : aucune.
+
+## 3. Typographie
+
+- **Affiche et titres h1/h2 : Big Shoulders Bold**, police OFL auto-hébergée
+  (`assets/fonts/big-shoulders-bold.woff2`, 20 Ko, `font-display: swap`). Aucune police chargée
+  depuis un autre site. Repli : `Impact, "Arial Narrow", sans-serif`.
+- **Texte courant, h3, boutons : pile système** (`"Helvetica Neue", "Segoe UI", Roboto, Arial`).
+- L'affiche (taille `affiche`) est réservée au hero de chaque page. Une seule par page.
+- Corps à 17 px, interligne 1,6, lignes de 65 caractères maximum (`max-width: 65ch`).
+- Un titre nomme une chose (« Les 4 profils d'athlète »), jamais une formule creuse.
+
+## 4. Mise en page
+
+- Mobile-first. Conteneur `.wrap` de 1200 px, gouttière de 16 px sur mobile : bords gauche et
+  droit identiques partout.
+- Ruptures à **768 px** et **1024 px**. Une colonne sous 768 px, boutons pleine largeur.
+- Une section = une idée, avec un surtitre orange, un h2, un texte court, puis son contenu.
+- Rythme vertical `section` (64 à 128 px). Les sections alternent `fond` et `surface` pour
+  marquer les chapitres, sans trait décoratif.
+- Pas de grille « bento », pas de trois cartes identiques par réflexe : les 4 profils sont une grille
+  de 4 (2×2 sur tablette), les guides une paire, les sports une liste de choix.
+
+## 5. Composants
+
+### Boutons (deux styles, pas un de plus)
+- **Principal** : pilule orange, texte `sur-accent`, 700, hauteur min. 48 px, padding 14×28 px.
+  Survol : `accent-fort` et monte de 1 px ; appui : redescend. **Une action principale par écran.**
+- **Secondaire** : pilule à contour 2 px `texte`, texte `texte`, fond transparent. Survol : fond `surface-2`.
+- Libellés : un verbe et un objet (« Trouve ton profil », « Je réserve mon coaching »). Pas de
+  petite flèche décorative.
+
+### Cartes
+- Fond `surface`, bordure 1 px `trait`, rayon 16 px, **aucune ombre**. Padding 24 px.
+- Carte cliquable : toute la carte est un lien ; au survol elle monte de 2 px et sa bordure passe
+  en `trait-fort`.
+
+### Navigation
+- En-tête fixe de 64 px, fond `fond` à 92 % d'opacité, trait bas `trait`.
+- Logo texte « PROJET HG » en Big Shoulders (pas de logo dessiné : `[LOGO]` à fournir).
+- Sous 1024 px : bouton burger (`aria-expanded`, `aria-controls`), menu plein écran, fermeture par
+  Échap, clic sur un lien ou le bouton. Focus piégé dans le menu ouvert.
+- Lien de la page courante : `aria-current="page"` et soulignement orange de 2 px.
+- **Bandeau sport** sous l'en-tête, sur toutes les pages sauf `sports.html` : bande orange, texte
+  sombre, une phrase et un lien « Adapte ton entraînement à ton sport ».
+
+### QCM
+- Une question par écran. Barre de progression orange sur piste `surface-2`, texte « Question 3 sur 10 ».
+- Réponses : grands boutons radio stylés (cartes de 56 px min.), sélection = bordure orange 2 px +
+  pastille pleine. Clavier : flèches entre réponses, Entrée pour valider.
+- Bouton « Retour » secondaire, bouton « Question suivante » principal (désactivé tant que rien
+  n'est choisi, avec `cursor: not-allowed`).
+
+### Formulaire
+- Label visible au-dessus de chaque champ, champ fond `surface-2`, bordure `trait-fort`, rayon 12 px,
+  hauteur 48 px. Focus : anneau orange 3 px.
+- Erreur : texte `erreur` sous le champ concerné, lié par `aria-describedby`, champ `aria-invalid`.
+
+### Placeholders
+- Visibles et honnêtes : cadre en pointillés `trait-fort`, texte `texte-doux`, libellé en
+  capitales (`[TÉMOIGNAGE À VENIR]`, `PRIX_GUIDE_SECHE`). Jamais déguisés en contenu final.
+
+## 6. Visuels
+
+- Uniquement des visuels créés avec Canvas Design (`assets/img/`) ou des photos libres de droits
+  stockées localement ; sinon un emplacement nommé (`<!-- IMAGE : athlète en sprint -->`).
+- Philosophie des visuels Canvas Design : « **Trajectoire** ». Des tracés de mouvement (courbes de
+  course, arcs de saut, lignes de vitesse) en orange et blanc cassé sur fond presque noir,
+  composés comme des chronophotographies abstraites, avec une typographie d'affiche.
+- Aucune légende sous les visuels. `alt` descriptif, `width` et `height` renseignés.
+
+## 7. Mouvement
+
+- Entrée du hero une fois au chargement (fondu + translation de 16 px, 600 ms).
+- Survols : boutons (150 ms), cartes (250 ms). Pas d'apparition au défilement section par section,
+  pas de parallaxe, pas de carrousel.
+- `prefers-reduced-motion: reduce` : toutes les transitions et animations sont coupées, rien ne
+  reste caché.
+
+## 8. Accessibilité (non négociable)
+
+- Contrastes AA vérifiés (valeurs dans l'en-tête de ce fichier).
+- Focus visible partout : `outline: 3px solid var(--accent); outline-offset: 3px`.
+- Lien d'évitement « Aller au contenu » en premier élément focusable.
+- Cibles tactiles de 44 px minimum. `cursor: pointer` sur tout ce qui est cliquable.
+- Un seul h1 par page, titres sans saut de niveau, `lang="fr"`.
+
+## 9. À ne jamais faire
+
+- Tiret cadratin dans les textes. Emoji en guise d'icône. Badge « Nouveau » au-dessus du titre.
+- Chiffres ou statistiques sans source, faux témoignages, faux logos de clients.
+- Ombres portées, verre dépoli, dégradés violets, lueurs.
+- Un lien de navigation vers une page qui n'existe pas.
