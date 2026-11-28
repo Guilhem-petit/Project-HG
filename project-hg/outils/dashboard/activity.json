@@ -8,10 +8,10 @@
       "modele": "opus",
       "effort": "high",
       "debut": "2026-11-28T11:01:11+00:00",
-      "fin": null,
-      "duree_ms": null,
-      "tokens": 0,
-      "statut": "actif",
+      "fin": "2026-11-28T11:10:23+00:00",
+      "duree_ms": 552000,
+      "tokens": 141244,
+      "statut": "termine",
       "agent_id": null
     },
     {
@@ -29,5 +29,5 @@
       "agent_id": null
     }
   ],
-  "derniere_activite": "2026-11-28T11:07:38+00:00"
+  "derniere_activite": "2026-11-28T11:10:23+00:00"
 }

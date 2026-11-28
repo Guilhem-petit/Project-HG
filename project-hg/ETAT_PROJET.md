@@ -1,15 +1,16 @@
 # État du projet HG
 
 **Dernière mise à jour : 28/11/2026**
-**Commit : `docs: découpage du travail et schémas`**
-Résumé : phase 1, étape 1 (chef-de-projet, niveau M). Le travail est découpé en 20 tâches
-ordonnées, et les trois schémas de `docs/` sont créés avec Diagram Design (architecture, parcours
-utilisateur, équipe d'agents), affichés dans le tableau de bord.
+**Commit : `feat: ajoute le contenu sportif`**
+Résumé : phase 1, étape 2 (coach-expert, niveau L, opus / effort élevé). Tout le contenu sportif est
+dans `js/data/` : QCM (10 questions, 4 profils, grille équilibrée à 29 points max par profil),
+8 fiches sport, outil morpho (6 critères, 4 exercices, 20 variantes), et les textes des guides,
+de l'explosivité et de la FAQ dans `docs/contenu/guides-explosivite.md`.
 
 ## Avancement global
 
-<!-- avancement: 9/24 -->
-`[█████████░░░░░░░░░░░░░░░] 38 %` (9 fonctionnalités terminées sur 24)
+<!-- avancement: 12/24 -->
+`[████████████░░░░░░░░░░░░] 50 %` (12 fonctionnalités terminées sur 24)
 
 ## ✅ Fonctionnalités terminées
 
@@ -22,10 +23,12 @@ utilisateur, équipe d'agents), affichés dans le tableau de bord.
 7. **Rapport d'état et cahier des charges** : `ETAT_PROJET.md`, `CAHIER_DES_CHARGES.md`
 8. **AGENTS.md à jour** : outils par agent, grille, règles de commit
 9. **Schémas du projet** : `docs/architecture.html`, `docs/parcours-utilisateur.html`, `docs/equipe-agents.html` (générateur : `outils/schemas/generer.py`)
+10. **Contenu du QCM** : `js/data/quiz-data.js` (chaque profil peut gagner : vérifié sur 200 000 parcours aléatoires, 22 à 28 % chacun)
+11. **Contenu des 8 sports** : `js/data/sports-data.js`
+12. **Contenu morpho-anatomie et guides** : `js/data/morpho-data.js`, `docs/contenu/guides-explosivite.md`
 
 ## 🚧 En cours
 
-- Étape 2 : contenu sportif `js/data/` (coach-expert, niveau L)
 - Étape 3 : `DESIGN.md`, `css/style.css`, visuels Canvas Design (designer-ui)
 
 ## ⏳ Reste à faire (par ordre de priorité)
@@ -94,6 +97,9 @@ utilisateur, équipe d'agents), affichés dans le tableau de bord.
   `.claude/token-budget.json` selon ton usage réel.
 - **Tableau de bord** : il ne peut pas lire `~/.claude` depuis le navigateur ; la status line écrit
   donc un résumé dans `outils/dashboard/tokens.json`.
+- **QCM** : profil Force → guide Prise de masse ; Hybride → coaching Explosivité ; Endurance → page
+  Sports ; Mobilité → guide Sèche. Égalité départagée dans l'ordre Hybride, Force, Endurance, Mobilité.
+  La question du sport a 8 réponses (une par fiche sport). Durées : Sèche 8 semaines, Prise de masse 12.
 - **Délégations** : les agents de `project-hg/.claude/agents/` ne sont pas chargés quand la session
   Claude Code est ouverte à la racine du dépôt (au-dessus de `project-hg/`), et leurs hooks non plus.
   Pendant cette construction, chaque agent a donc été lancé comme sous-agent généraliste avec sa fiche
