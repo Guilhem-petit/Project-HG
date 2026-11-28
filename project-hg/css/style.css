@@ -69,6 +69,7 @@
 }
 
 html {
+  color-scheme: dark;
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
   scroll-padding-top: calc(var(--hauteur-entete) + 56px);
@@ -173,6 +174,20 @@ button:disabled {
   cursor: not-allowed;
 }
 
+/* Pas de délai de double tap sur mobile. */
+a,
+button,
+label,
+summary {
+  touch-action: manipulation;
+}
+
+h1,
+h2,
+h3 {
+  text-wrap: balance;
+}
+
 /* Focus visible partout, jamais supprimé. */
 :focus-visible {
   outline: 3px solid var(--accent);
@@ -233,15 +248,12 @@ button:disabled {
   position: fixed;
   inset: 0 0 auto;
   z-index: 100;
-  background: rgba(11, 12, 14, 0.94);
+  /* Fond opaque, sans backdrop-filter : un filtre ferait de l'en-tête le bloc conteneur
+     du menu mobile fixe, qui serait alors rogné à la hauteur de l'en-tête. */
+  background: var(--fond);
   border-bottom: 1px solid var(--trait);
 }
 
-@supports (backdrop-filter: blur(1px)) {
-  .entete {
-    backdrop-filter: saturate(140%) blur(8px);
-  }
-}
 
 .entete__barre {
   display: flex;
@@ -441,7 +453,7 @@ body.menu-ouvert {
 .bandeau-sport a {
   display: inline-flex;
   align-items: center;
-  min-height: 32px;
+  min-height: 44px;
   color: var(--sur-accent);
   font-weight: 800;
   text-decoration-color: var(--sur-accent);
@@ -1195,7 +1207,7 @@ body.menu-ouvert {
 
 .score {
   display: grid;
-  grid-template-columns: 96px 1fr 44px;
+  grid-template-columns: 96px 1fr 56px;
   gap: var(--espace-md);
   align-items: center;
   font-size: 0.9375rem;
@@ -1207,6 +1219,7 @@ body.menu-ouvert {
 }
 
 .score__valeur {
+  white-space: nowrap;
   text-align: right;
   font-variant-numeric: tabular-nums;
 }
@@ -1521,6 +1534,16 @@ body.menu-ouvert {
 }
 
 /* --- Formulaire -------------------------------------------------------------------- */
+.formulaire .bouton {
+  width: 100%;
+}
+
+@media (min-width: 768px) {
+  .formulaire .bouton {
+    width: auto;
+  }
+}
+
 .formulaire {
   display: grid;
   gap: var(--espace-lg);
@@ -1645,6 +1668,7 @@ body.menu-ouvert {
 /* --- Tableaux (séances types) ------------------------------------------------------ */
 .table-defile {
   overflow-x: auto;
+  border-radius: 4px;
   margin-bottom: var(--espace-md);
 }
 

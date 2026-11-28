@@ -69,7 +69,49 @@
       "tokens": 141381,
       "statut": "termine",
       "agent_id": null
+    },
+    {
+      "id": "qa-1",
+      "agent": "qa-testeur",
+      "tache": "Audit et tests Playwright",
+      "niveau": "M",
+      "modele": "sonnet",
+      "effort": "medium",
+      "debut": "2026-11-28T11:17:46+00:00",
+      "fin": "2026-11-28T11:25:52+00:00",
+      "duree_ms": 486000,
+      "tokens": 185431,
+      "statut": "termine",
+      "agent_id": null
+    },
+    {
+      "id": "dev-2",
+      "agent": "dev-frontend",
+      "tache": "Corrections QA : burger, bandeau, tableaux",
+      "niveau": "S",
+      "modele": "haiku",
+      "effort": "low",
+      "debut": "2026-11-28T11:25:52+00:00",
+      "fin": "2026-11-28T11:26:50+00:00",
+      "duree_ms": 58000,
+      "tokens": 0,
+      "statut": "termine",
+      "agent_id": null
+    },
+    {
+      "id": "qa-2",
+      "agent": "qa-testeur",
+      "tache": "Contre-vérification des corrections",
+      "niveau": "S",
+      "modele": "haiku",
+      "effort": "low",
+      "debut": "2026-11-28T11:26:50+00:00",
+      "fin": "2026-11-28T11:29:06+00:00",
+      "duree_ms": 136000,
+      "tokens": 0,
+      "statut": "termine",
+      "agent_id": null
     }
   ],
-  "derniere_activite": "2026-11-28T11:17:17+00:00"
+  "derniere_activite": "2026-11-28T11:29:06+00:00"
 }

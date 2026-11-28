@@ -1,17 +1,16 @@
 # État du projet HG
 
 **Dernière mise à jour : 28/11/2026**
-**Commit : `feat: textes et SEO`**
-Résumé : phase 1, étape 5 (seo-marketing, niveau M). Textes relus avec antislop-copywriting,
-titles et descriptions réécrits, Open Graph et Twitter complets, 13 blocs JSON-LD (Organization,
-WebSite, FAQPage, Product, Service, WebApplication, BreadcrumbList), `robots.txt`, `sitemap.xml`,
-`llms.txt`, rapport dans `docs/seo/rapport-seo.md`. Contraste des bordures de champs relevé,
-README complet.
+**Commit : `fix: corrections QA`**
+Résumé : phase 1, étape 6. qa-testeur (niveau M) a audité le site avec Web Design Guidelines,
+anti-slop et Playwright (7 pages × 375 / 768 / 1280 px) : 2 bloquants (menu burger rogné par un
+`backdrop-filter`, lien du bandeau à 32 px). dev-frontend (niveau S) les a corrigés, avec plusieurs
+améliorations ; la contre-vérification de qa-testeur (niveau S) conclut à 0 bloquant restant.
 
 ## Avancement global
 
-<!-- avancement: 23/24 -->
-`[███████████████████████░] 96 %` (23 fonctionnalités terminées sur 24)
+<!-- avancement: 24/24 -->
+`[████████████████████████] 100 %` (24 fonctionnalités terminées sur 24)
 
 ## ✅ Fonctionnalités terminées
 
@@ -38,44 +37,29 @@ README complet.
 21. **Morpho-anatomie** : `pages/morpho.html`, `js/morpho.js`
 22. **Contact / Réservation** : `pages/contact.html`, `js/contact.js` (validation, erreurs sous les champs, confirmation)
 23. **SEO et citations IA** : balises de toutes les pages, JSON-LD, `robots.txt`, `sitemap.xml`, `llms.txt`, `docs/seo/rapport-seo.md`
+24. **Validation QA, zéro bloquant** : `docs/qa/rapport-qa.md`, `docs/qa/captures/` (21 captures + résultat du QCM + menu)
 
 ## 🚧 En cours
 
-- Étape 6 : audit qa-testeur (Web Design Guidelines, anti-slop, Playwright) et corrections
+- Rien : les 24 fonctionnalités prévues sont terminées.
 
 ## ⏳ Reste à faire (par ordre de priorité)
 
-Étape 1 : cadrage (chef-de-projet)
-[ ] 1. Relire les trois schémas de `docs/` et les tenir à jour à chaque changement d'architecture — agent : chef-de-projet — niveau : S — fichier(s) : `docs/architecture.html`, `docs/parcours-utilisateur.html`, `docs/equipe-agents.html`
-
-Étape 2 : contenu sportif (coach-expert)
-[ ] 2. Questions et grille de score du QCM (10 questions, 4 profils, un profil garanti), descriptions des profils, programmes et guides recommandés — agent : coach-expert — niveau : L — fichier(s) : `js/data/quiz-data.js`
-[ ] 3. Contenu « Adaptation à ton sport » (qualités prioritaires, erreurs fréquentes, semaine type pour 8 sports) — agent : coach-expert — niveau : M — fichier(s) : `js/data/sports-data.js`
-[ ] 4. Contenu morpho-anatomie (explications et variantes pour squat, soulevé de terre, développé couché, tractions) — agent : coach-expert — niveau : M — fichier(s) : `js/data/morpho-data.js`
-[ ] 5. Contenu des guides Sèche et Prise de masse, de l'Explosivité (volets salle et hors salle) et de l'avertissement santé — agent : coach-expert — niveau : M — fichier(s) : `docs/contenu/`
-
-Étape 3 : design (designer-ui)
-[ ] 6. Design system : `DESIGN.md` (fusion UI UX Pro Max, base sportive, charte) et variables de `css/style.css` — agent : designer-ui — niveau : L — fichier(s) : `DESIGN.md`, `css/style.css`
-[ ] 7. Structure des pages (sections dans l'ordre) pour le QCM, Sports, Accueil, Guides, Explosivité, Morpho, Contact — agent : designer-ui — niveau : M — fichier(s) : `docs/structure-pages.md`
-[ ] 8. Visuels Canvas Design : couvertures des guides, visuels des 4 profils, image Open Graph — agent : designer-ui — niveau : M — fichier(s) : `assets/img/`
-
-Étape 4 : pages et code (dev-frontend)
-[ ] 9. Socle commun : navigation fixe avec burger accessible, bandeau « Adapte ton entraînement à ton sport », animations légères — agent : dev-frontend — niveau : M — fichier(s) : `js/main.js`, `css/style.css`
-[ ] 10. QCM « Quel athlète es-tu ? » : logique, barre de progression, retour, résultat, sauvegarde dans `localStorage` (try/catch) — agent : dev-frontend — niveau : L — fichier(s) : `pages/quiz.html`, `js/quiz.js`
-[ ] 11. Page « Adaptation à ton sport » avec choix du sport et semaine type — agent : dev-frontend — niveau : M — fichier(s) : `pages/sports.html`, `js/sports.js`
-[ ] 12. Accueil : hero, bouton « Trouve ton profil », 4 profils, bloc sport mis en avant, aperçu guides et coaching, FAQ, footer avec avertissement santé — agent : dev-frontend — niveau : M — fichier(s) : `index.html`
-[ ] 13. Page Guides (Sèche, Prise de masse, liens d'achat en placeholders) — agent : dev-frontend — niveau : M — fichier(s) : `pages/guides.html`
-[ ] 14. Page Coaching Explosivité (le « moment X », volets salle et hors salle, bouton de réservation) — agent : dev-frontend — niveau : M — fichier(s) : `pages/explosivite.html`
-[ ] 15. Page Morpho-anatomie avec l'outil interactif — agent : dev-frontend — niveau : M — fichier(s) : `pages/morpho.html`, `js/morpho.js`
-[ ] 16. Page Contact / Réservation avec validation côté client et message de confirmation — agent : dev-frontend — niveau : M — fichier(s) : `pages/contact.html`, `js/contact.js`
-
-Étape 5 : textes et référencement (seo-marketing)
-[ ] 17. Accroches, appels à l'action et textes de vente, relus avec antislop-copywriting — agent : seo-marketing — niveau : M — fichier(s) : `index.html`, `pages/*.html`
-[ ] 18. SEO : titles, meta descriptions, Open Graph, schema.org (Organization, FAQPage, Product, Service), `robots.txt`, `sitemap.xml`, `llms.txt`, rapports SEO Audit et AI SEO — agent : seo-marketing — niveau : M — fichier(s) : `index.html`, `pages/*.html`, `robots.txt`, `sitemap.xml`, `llms.txt`, `docs/seo/`
-
-Étape 6 : qualité (qa-testeur, puis dev-frontend)
-[ ] 19. Audit et tests Playwright (QCM, liens, formulaire, captures 375 / 768 / 1280 px), accessibilité, contrastes, anti-slop — agent : qa-testeur — niveau : M — fichier(s) : `docs/qa/`
-[ ] 20. Corrections des points bloquants, puis nouvel audit, jusqu'à zéro bloquant — agent : dev-frontend — niveau : M — fichier(s) : `index.html`, `pages/*.html`, `css/style.css`, `js/`
+1. **Remplacer le domaine** `https://www.projet-hg.example` par le vrai domaine (canonical, Open Graph,
+   JSON-LD, `sitemap.xml`, `robots.txt`, `llms.txt`) : bloquant avant la mise en ligne.
+2. **Renseigner les prix et liens d'achat** (`PRIX_GUIDE_*`, `LIEN_ACHAT_GUIDE_*`), puis ajouter `offers`
+   aux données Product de `pages/guides.html`.
+3. **Brancher l'envoi du formulaire** (service d'email ou backend) et renseigner `EMAIL_CONTACT`.
+4. **Publier de vrais témoignages** (avec accord) à la place des 3 placeholders de l'accueil.
+5. **Trancher le conflit « pilules »** : DESIGN.md impose des boutons et puces en pilule, anti-slop
+   (R-11) déconseille de tout arrondir ainsi. DESIGN.md a été suivi (ordre de priorité demandé) ;
+   à confirmer ou changer.
+6. **SEO** : pages statiques par sport (ex. « musculation pour footballeur ») pour plus de texte
+   indexable ; Search Console, Bing Webmaster, test des résultats enrichis ; page « À propos » avec `sameAs`.
+7. **Fournir l'URL du dépôt Image-to-Code** pour l'installer (dev-frontend).
+8. **Logo et photos réelles** quand ils existent (`[LOGO]`, emplacements de photos).
+9. **Ajuster le budget de tokens** dans `.claude/token-budget.json` (le budget par défaut est très en
+   dessous de la consommation réelle, lectures de cache comprises).
 
 ## 🐞 Bugs connus
 
@@ -130,6 +114,10 @@ README complet.
 - **Contact** : le sport est prérempli depuis le dernier résultat du QCM s'il existe.
 - **Contraste** : `--trait-fort` passe de `#5a606b` à `#767c89` (bordures de champs à 3,85:1 au minimum, vérifié avec le script d'antislop-human).
 - **Tokens** : `outils/dashboard/tokens.json` est régénéré par la status line et n'est plus suivi par git.
+- **Corrections QA** : en-tête opaque (le `backdrop-filter` rognait le menu mobile), lien du bandeau à
+  44 px, tableaux de séances défilables au clavier (`role="region"`, `tabindex="0"`), `color-scheme: dark`,
+  `touch-action: manipulation`, titres équilibrés, bouton d'envoi pleine largeur sur mobile, CTA
+  « Voir les séances Explosivité ». Les CTA « Je découvre le guide… » du QCM sont gardés (verbe + objet).
 - **QCM** : profil Force → guide Prise de masse ; Hybride → coaching Explosivité ; Endurance → page
   Sports ; Mobilité → guide Sèche. Égalité départagée dans l'ordre Hybride, Force, Endurance, Mobilité.
   La question du sport a 8 réponses (une par fiche sport). Durées : Sèche 8 semaines, Prise de masse 12.

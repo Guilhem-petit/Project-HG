@@ -17,8 +17,8 @@ colors:
   surface-2: "#1e2127"     # champs, pistes de progression, survol
   trait: "#2a2e36"         # bordures fines (décoratives)
   trait-fort: "#767c89"    # bordures de champs et contrôles (3,85:1 à 4,67:1, vérifié avec antislop-human)
-  texte: "#f5f5f2"         # texte principal (18,6:1 sur fond)
-  texte-doux: "#b4b8bf"    # texte secondaire (9,8:1 sur fond, 8,9:1 sur surface)
+  texte: "#f5f5f2"         # texte principal (17,9:1 sur fond)
+  texte-doux: "#b4b8bf"    # texte secondaire (9,8:1 sur fond, 9,0:1 sur surface)
   accent: "#ff5a1f"        # orange vif : CTA, focus, éléments focaux (6,3:1 sur fond)
   accent-fort: "#ff7a45"   # survol du CTA
   sur-accent: "#0b0c0e"    # texte sur fond orange (6,3:1). Jamais de blanc sur orange (3,1:1).
@@ -106,7 +106,8 @@ Le site n'a qu'un thème ; il est vérifié en entier.
   en `trait-fort`.
 
 ### Navigation
-- En-tête fixe de 64 px, fond `fond` à 92 % d'opacité, trait bas `trait`.
+- En-tête fixe de 64 px, fond `fond` opaque, trait bas `trait`. Jamais de `backdrop-filter` sur
+  l'en-tête : il rognerait le menu mobile fixe qu'il contient.
 - Logo texte « PROJET HG » en Big Shoulders (pas de logo dessiné : `[LOGO]` à fournir).
 - Sous 1024 px : bouton burger (`aria-expanded`, `aria-controls`), menu plein écran, fermeture par
   Échap, clic sur un lien ou le bouton. Focus piégé dans le menu ouvert.
