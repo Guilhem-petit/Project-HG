@@ -1,0 +1,14 @@
+#!/bin/sh
+# Hook git du Projet HG : refuse tout commit qui n'inclut pas ETAT_PROJET.md.
+# Activation (une fois par clone), depuis la racine du dépôt git :
+#   git config core.hooksPath project-hg/.githooks
+# (ou "git config core.hooksPath .githooks" si project-hg/ est la racine du dépôt)
+
+if git diff --cached --name-only | grep -q '\(^\|/\)ETAT_PROJET\.md$'; then
+  exit 0
+fi
+
+echo "Commit refusé : ETAT_PROJET.md n'est pas dans les fichiers modifiés." >&2
+echo "Mets à jour ETAT_PROJET.md (date, résumé, avancement, reste à faire...)," >&2
+echo "puis : git add ETAT_PROJET.md CAHIER_DES_CHARGES.md" >&2
+exit 1

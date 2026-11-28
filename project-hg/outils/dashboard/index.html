@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Tableau de bord des agents · Projet HG</title>
+  <style>
+    /* Outil interne : même charte que le site (fond sombre, accent orange), en version sobre. */
+    :root {
+      --fond: #0e0f11;
+      --surface: #17191d;
+      --surface-2: #1f2228;
+      --trait: #2c3038;
+      --texte: #f4f4f2;
+      --texte-doux: #a9adb4;
+      --accent: #ff6a2b;
+      --vert: #3ecf6e;
+      --orange: #ffb02e;
+      --rouge: #ff5c5c;
+      --police: "Helvetica Neue", Arial, system-ui, sans-serif;
+      --mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--fond); color: var(--texte); font: 15px/1.5 var(--police); }
+    a { color: var(--accent); }
+    :focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+    .wrap { max-width: 1280px; margin: 0 auto; padding: 24px 16px 64px; }
+    header { display: flex; flex-wrap: wrap; gap: 8px 24px; align-items: baseline; justify-content: space-between; border-bottom: 1px solid var(--trait); padding-bottom: 16px; }
+    h1 { margin: 0; font-size: 28px; font-weight: 900; text-transform: uppercase; letter-spacing: -0.01em; }
+    h1 span { color: var(--accent); }
+    h2 { margin: 40px 0 12px; font-size: 18px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.02em; }
+    .maj { color: var(--texte-doux); font-size: 13px; }
+    .jauges { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); margin-top: 24px; }
+    .jauge { background: var(--surface); border: 1px solid var(--trait); border-radius: 12px; padding: 16px; }
+    .jauge strong { display: block; font-size: 13px; color: var(--texte-doux); font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; }
+    .jauge .valeur { font-size: 26px; font-weight: 900; margin: 4px 0 8px; }
+    .piste { height: 10px; border-radius: 999px; background: var(--surface-2); overflow: hidden; }
+    .piste > div { height: 100%; width: 0; background: var(--vert); transition: width .4s; }
+    .piste > div.orange { background: var(--orange); }
+    .piste > div.rouge { background: var(--rouge); }
+    .detail { color: var(--texte-doux); font-size: 13px; margin-top: 6px; }
+    .cartes { display: grid; gap: 16px; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); }
+    .carte { background: var(--surface); border: 1px solid var(--trait); border-radius: 12px; padding: 16px; }
+    .carte h3 { margin: 0 0 8px; font-size: 16px; font-weight: 800; display: flex; justify-content: space-between; gap: 8px; align-items: center; }
+    .statut { font-size: 12px; font-weight: 700; padding: 2px 10px; border-radius: 999px; border: 1px solid currentColor; white-space: nowrap; }
+    .statut.actif { color: var(--vert); }
+    .statut.attente { color: var(--orange); }
+    .statut.inactif { color: var(--texte-doux); }
+    dl { margin: 0; display: grid; grid-template-columns: auto 1fr; gap: 4px 12px; font-size: 13px; }
+    dt { color: var(--texte-doux); }
+    dd { margin: 0; overflow-wrap: anywhere; }
+    .niveau { font-family: var(--mono); font-weight: 700; color: var(--accent); }
+    .frise { background: var(--surface); border: 1px solid var(--trait); border-radius: 12px; padding: 16px; overflow-x: auto; }
+    .frise-ligne { display: grid; grid-template-columns: 140px 1fr; gap: 12px; align-items: center; min-height: 28px; min-width: 560px; }
+    .frise-ligne + .frise-ligne { border-top: 1px solid var(--trait); }
+    .frise-piste { position: relative; height: 20px; }
+    .segment { position: absolute; top: 2px; height: 16px; min-width: 4px; border-radius: 4px; background: var(--accent); }
+    .segment.ouvert { background: var(--vert); }
+    .axe { display: flex; justify-content: space-between; color: var(--texte-doux); font-size: 12px; margin-left: 152px; min-width: 408px; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; margin-top: 12px; }
+    th, td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--trait); vertical-align: top; }
+    th { color: var(--texte-doux); font-weight: 600; }
+    .table-defile { overflow-x: auto; }
+    .schemas { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); }
+    .schemas figure { margin: 0; background: var(--surface); border: 1px solid var(--trait); border-radius: 12px; overflow: hidden; }
+    .schemas figcaption { padding: 10px 14px; font-weight: 700; display: flex; justify-content: space-between; gap: 8px; }
+    .schemas iframe { width: 100%; height: 420px; border: 0; background: var(--fond); display: block; }
+    .vide { color: var(--texte-doux); font-style: italic; }
+    .erreur { color: var(--rouge); }
+    @media (prefers-reduced-motion: reduce) { .piste > div { transition: none; } }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <h1>Projet HG <span>·</span> agents</h1>
+      <p class="maj" id="maj" aria-live="polite">Chargement des données…</p>
+    </header>
+
+    <section aria-labelledby="titre-jauges">
+      <h2 id="titre-jauges" class="visually-hidden" style="position:absolute;left:-9999px">Avancement et tokens</h2>
+      <div class="jauges">
+        <div class="jauge" id="jauge-projet">
+          <strong>Avancement du projet</strong>
+          <div class="valeur">…</div>
+          <div class="piste"><div></div></div>
+          <div class="detail">Lu dans ETAT_PROJET.md</div>
+        </div>
+        <div class="jauge" id="jauge-jour">
+          <strong>Tokens du jour</strong>
+          <div class="valeur">…</div>
+          <div class="piste"><div></div></div>
+          <div class="detail"></div>
+        </div>
+        <div class="jauge" id="jauge-semaine">
+          <strong>Tokens de la semaine</strong>
+          <div class="valeur">…</div>
+          <div class="piste"><div></div></div>
+          <div class="detail"></div>
+        </div>
+      </div>
+    </section>
+
+    <section aria-labelledby="titre-agents">
+      <h2 id="titre-agents">Agents</h2>
+      <div class="cartes" id="cartes"></div>
+    </section>
+
+    <section aria-labelledby="titre-frise">
+      <h2 id="titre-frise">Frise des délégations</h2>
+      <div class="frise" id="frise"><p class="vide">Aucune délégation enregistrée pour l'instant.</p></div>
+      <div class="table-defile">
+        <table>
+          <caption class="visually-hidden" style="position:absolute;left:-9999px">Dernières délégations</caption>
+          <thead><tr><th scope="col">Agent</th><th scope="col">Tâche</th><th scope="col">Niveau</th><th scope="col">Modèle</th><th scope="col">Début</th><th scope="col">Durée</th><th scope="col">Tokens</th></tr></thead>
+          <tbody id="lignes"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section aria-labelledby="titre-schemas">
+      <h2 id="titre-schemas">Schémas du projet</h2>
+      <div class="schemas">
+        <figure>
+          <figcaption>Architecture du site <a href="../../docs/architecture.html" target="_blank" rel="noopener">Ouvrir</a></figcaption>
+          <iframe src="../../docs/architecture.html" title="Schéma d'architecture du site" loading="lazy"></iframe>
+        </figure>
+        <figure>
+          <figcaption>Parcours utilisateur <a href="../../docs/parcours-utilisateur.html" target="_blank" rel="noopener">Ouvrir</a></figcaption>
+          <iframe src="../../docs/parcours-utilisateur.html" title="Schéma du parcours utilisateur" loading="lazy"></iframe>
+        </figure>
+        <figure>
+          <figcaption>Équipe d'agents <a href="../../docs/equipe-agents.html" target="_blank" rel="noopener">Ouvrir</a></figcaption>
+          <iframe src="../../docs/equipe-agents.html" title="Schéma de l'équipe d'agents" loading="lazy"></iframe>
+        </figure>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    // Tableau de bord local : relit les données toutes les 5 secondes.
+    // Sources : activity.json (hooks Claude Code), tokens.json (status line), ETAT_PROJET.md.
+    'use strict';
+
+    const AGENTS = ['chef-de-projet', 'coach-expert', 'designer-ui', 'dev-frontend', 'seo-marketing', 'qa-testeur'];
+    const MODELES_DEFAUT = { 'chef-de-projet': 'sonnet', 'coach-expert': 'sonnet', 'designer-ui': 'sonnet', 'dev-frontend': 'sonnet', 'seo-marketing': 'sonnet', 'qa-testeur': 'sonnet' };
+    const DELAI_ATTENTE_MS = 30 * 60 * 1000; // actif il y a moins de 30 min : "en attente"
+
+    /** Charge un fichier sans cache navigateur ; renvoie null si absent. */
+    async function charger(url, enTexte) {
+      try {
+        const reponse = await fetch(url + '?t=' + Date.now(), { cache: 'no-store' });
+        if (!reponse.ok) return null;
+        return enTexte ? reponse.text() : reponse.json();
+      } catch (erreur) {
+        return null;
+      }
+    }
+
+    function formaterTokens(n) {
+      if (!n) return '0';
+      if (n >= 1e6) return (n / 1e6).toFixed(2).replace(/\.?0+$/, '').replace('.', ',') + 'M';
+      if (n >= 1e3) return Math.round(n / 1e3) + 'k';
+      return String(n);
+    }
+
+    function formaterHeure(iso) {
+      if (!iso) return '—';
+      return new Date(iso).toLocaleString('fr-FR', { timeZone: 'Europe/Paris', day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' });
+    }
+
+    function formaterDuree(ms) {
+      if (ms == null) return 'en cours';
+      const s = Math.round(ms / 1000);
+      return s < 60 ? s + ' s' : Math.floor(s / 60) + ' min ' + (s % 60) + ' s';
+    }
+
+    function remplirJauge(id, pourcentage, valeur, detail) {
+      const jauge = document.getElementById(id);
+      const barre = jauge.querySelector('.piste > div');
+      jauge.querySelector('.valeur').textContent = valeur;
+      barre.style.width = Math.min(100, Math.max(0, pourcentage)) + '%';
+      barre.className = pourcentage > 85 ? 'rouge' : pourcentage >= 60 ? 'orange' : '';
+      if (detail != null) jauge.querySelector('.detail').textContent = detail;
+    }
+
+    /** Lit "<!-- avancement: 12/30 -->" dans ETAT_PROJET.md. */
+    function afficherAvancement(etat) {
+      const trouve = etat && etat.match(/avancement:\s*(\d+)\s*\/\s*(\d+)/);
+      if (!trouve) {
+        remplirJauge('jauge-projet', 0, 'inconnu', 'ETAT_PROJET.md introuvable ou sans marqueur');
+        return;
+      }
+      const faits = Number(trouve[1]);
+      const total = Number(trouve[2]);
+      const pourcentage = total ? Math.round((faits / total) * 100) : 0;
+      // L'avancement n'est pas une consommation : la barre reste verte.
+      remplirJauge('jauge-projet', 0, pourcentage + ' %', faits + ' fonctionnalités faites sur ' + total);
+      const barre = document.querySelector('#jauge-projet .piste > div');
+      barre.style.width = pourcentage + '%';
+      barre.className = '';
+    }
+
+    function afficherTokens(tokens) {
+      if (!tokens) {
+        remplirJauge('jauge-jour', 0, 'aucune donnée', 'tokens.json est écrit par la status line de Claude Code');
+        remplirJauge('jauge-semaine', 0, 'aucune donnée', '');
+        return;
+      }
+      const j = tokens.jour;
+      const s = tokens.semaine;
+      const pj = (j.utilise / j.budget) * 100;
+      remplirJauge('jauge-jour', pj, Math.round(pj) + ' %', formaterTokens(j.utilise) + ' / ' + formaterTokens(j.budget) + ' tokens, reste ' + formaterTokens(Math.max(0, j.budget - j.utilise)));
+      if (s.pourcentage_forfait != null) {
+        remplirJauge('jauge-semaine', s.pourcentage_forfait, Math.round(s.pourcentage_forfait) + ' %', 'Limite réelle du forfait (7 jours glissants)');
+      } else {
+        const ps = (s.utilise / s.budget) * 100;
+        remplirJauge('jauge-semaine', ps, Math.round(ps) + ' %', formaterTokens(s.utilise) + ' / ' + formaterTokens(s.budget) + ' tokens, reste ' + formaterTokens(Math.max(0, s.budget - s.utilise)));
+      }
+    }
+
+    /** Construit une carte par agent à partir des tâches. */
+    function afficherAgents(taches) {
+      const conteneur = document.getElementById('cartes');
+      const maintenant = Date.now();
+      const agents = AGENTS.slice();
+      taches.forEach((t) => { if (!agents.includes(t.agent)) agents.push(t.agent); });
+      conteneur.innerHTML = '';
+      agents.forEach((nom) => {
+        const siennes = taches.filter((t) => t.agent === nom);
+        const ouverte = siennes.filter((t) => !t.fin).pop();
+        const derniere = siennes[siennes.length - 1];
+        const terminees = siennes.filter((t) => t.fin).length;
+        const tokens = siennes.reduce((somme, t) => somme + (t.tokens || 0), 0);
+        const derniereActivite = derniere ? (derniere.fin || derniere.debut) : null;
+        let statut = 'inactif';
+        if (ouverte) statut = 'actif';
+        else if (derniereActivite && maintenant - new Date(derniereActivite).getTime() < DELAI_ATTENTE_MS) statut = 'attente';
+        const libelles = { actif: 'actif', attente: 'en attente', inactif: 'inactif' };
+        const reference = ouverte || derniere || {};
+        const carte = document.createElement('article');
+        carte.className = 'carte';
+        carte.innerHTML =
+          '<h3><span></span><span class="statut ' + statut + '">' + libelles[statut] + '</span></h3>' +
+          '<dl>' +
+          '<dt>Tâche</dt><dd data-champ="tache"></dd>' +
+          '<dt>Niveau</dt><dd class="niveau">' + (reference.niveau || '—') + '</dd>' +
+          '<dt>Modèle</dt><dd data-champ="modele"></dd>' +
+          '<dt>Terminées</dt><dd>' + terminees + '</dd>' +
+          '<dt>Tokens</dt><dd>' + formaterTokens(tokens) + '</dd>' +
+          '<dt>Dernière activité</dt><dd>' + formaterHeure(derniereActivite) + '</dd>' +
+          '</dl>';
+        // textContent pour les champs libres : pas d'injection HTML depuis activity.json.
+        carte.querySelector('h3 span').textContent = nom;
+        carte.querySelector('[data-champ="tache"]').textContent = ouverte ? ouverte.tache : (derniere ? 'Dernière : ' + derniere.tache : 'aucune');
+        carte.querySelector('[data-champ="modele"]').textContent = reference.modele || MODELES_DEFAUT[nom] || '—';
+        conteneur.appendChild(carte);
+      });
+    }
+
+    /** Frise : une ligne par agent, un segment par délégation, sur les 24 dernières heures d'activité. */
+    function afficherFrise(taches) {
+      const frise = document.getElementById('frise');
+      const lignes = document.getElementById('lignes');
+      if (!taches.length) {
+        frise.innerHTML = '<p class="vide">Aucune délégation enregistrée pour l\'instant.</p>';
+        lignes.innerHTML = '';
+        return;
+      }
+      const maintenant = Date.now();
+      const debuts = taches.map((t) => new Date(t.debut).getTime());
+      const min = Math.max(Math.min(...debuts), maintenant - 24 * 3600 * 1000);
+      const max = Math.max(maintenant, ...taches.map((t) => (t.fin ? new Date(t.fin).getTime() : maintenant)));
+      const etendue = Math.max(1, max - min);
+      const agents = [...new Set(taches.map((t) => t.agent))];
+      frise.innerHTML = '';
+      agents.forEach((nom) => {
+        const ligne = document.createElement('div');
+        ligne.className = 'frise-ligne';
+        const etiquette = document.createElement('span');
+        etiquette.textContent = nom;
+        const piste = document.createElement('div');
+        piste.className = 'frise-piste';
+        taches.filter((t) => t.agent === nom).forEach((t) => {
+          const debut = Math.max(min, new Date(t.debut).getTime());
+          const fin = t.fin ? new Date(t.fin).getTime() : maintenant;
+          const segment = document.createElement('span');
+          segment.className = 'segment' + (t.fin ? '' : ' ouvert');
+          segment.style.left = ((debut - min) / etendue) * 100 + '%';
+          segment.style.width = Math.max(0.5, ((fin - debut) / etendue) * 100) + '%';
+          segment.title = (t.niveau ? '[' + t.niveau + '] ' : '') + t.tache + ' · ' + formaterDuree(t.duree_ms);
+          piste.appendChild(segment);
+        });
+        ligne.append(etiquette, piste);
+        frise.appendChild(ligne);
+      });
+      const axe = document.createElement('div');
+      axe.className = 'axe';
+      axe.innerHTML = '<span>' + formaterHeure(new Date(min).toISOString()) + '</span><span>' + formaterHeure(new Date(max).toISOString()) + '</span>';
+      frise.appendChild(axe);
+
+      lignes.innerHTML = '';
+      taches.slice(-30).reverse().forEach((t) => {
+        const tr = document.createElement('tr');
+        [t.agent, t.tache, t.niveau || '—', t.modele || '—', formaterHeure(t.debut), formaterDuree(t.duree_ms), formaterTokens(t.tokens)].forEach((valeur) => {
+          const td = document.createElement('td');
+          td.textContent = valeur;
+          tr.appendChild(td);
+        });
+        lignes.appendChild(tr);
+      });
+    }
+
+    async function rafraichir() {
+      const [activite, tokens, etat] = await Promise.all([
+        charger('activity.json'),
+        charger('tokens.json'),
+        charger('../../ETAT_PROJET.md', true),
+      ]);
+      const taches = (activite && activite.taches) || [];
+      afficherAvancement(etat);
+      afficherTokens(tokens);
+      afficherAgents(taches);
+      afficherFrise(taches);
+      const maj = document.getElementById('maj');
+      maj.className = 'maj' + (activite ? '' : ' erreur');
+      maj.textContent = activite
+        ? 'Mis à jour à ' + new Date().toLocaleTimeString('fr-FR', { timeZone: 'Europe/Paris' }) + ' · rafraîchissement toutes les 5 s'
+        : 'activity.json introuvable : lance le serveur depuis le dossier project-hg (python3 -m http.server 8000).';
+    }
+
+    rafraichir();
+    setInterval(rafraichir, 5000);
+  </script>
+</body>
+</html>

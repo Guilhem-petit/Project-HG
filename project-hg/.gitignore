@@ -1,0 +1,5 @@
+.activity.lock
+outils/dashboard/*.tmp
+.playwright/
+.playwright-cli/
+__pycache__/
