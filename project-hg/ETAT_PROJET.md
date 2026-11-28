@@ -1,11 +1,12 @@
 # État du projet HG
 
 **Dernière mise à jour : 28/11/2026**
-**Commit : `fix: corrections QA`**
-Résumé : phase 1, étape 6. qa-testeur (niveau M) a audité le site avec Web Design Guidelines,
-anti-slop et Playwright (7 pages × 375 / 768 / 1280 px) : 2 bloquants (menu burger rogné par un
-`backdrop-filter`, lien du bandeau à 32 px). dev-frontend (niveau S) les a corrigés, avec plusieurs
-améliorations ; la contre-vérification de qa-testeur (niveau S) conclut à 0 bloquant restant.
+**Commit : `docs: vérification finale et README`**
+Résumé : vérification finale. qa-testeur a testé les 7 pages à 375, 768 et 1280 px (0 erreur console,
+liens internes OK, QCM : profil renvoyé sur les 3 276 800 combinaisons de réponses, email invalide
+refusé) ; 0 bloquant restant. Rapport SEO final dans `docs/seo/rapport-seo.md`. Status line
+vérifiée (affichage jour / semaine en ~50 ms) ; tableau de bord vérifié dans Chromium
+(rafraîchissement en moins de 6 s après une nouvelle délégation). README complet.
 
 ## Avancement global
 

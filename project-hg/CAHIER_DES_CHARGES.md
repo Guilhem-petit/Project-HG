@@ -1,6 +1,6 @@
 # Cahier des charges : Projet HG
 
-Version du 28/11/2026. Ce document part de `PROMPT.md` et évolue avec les décisions prises
+Version du 28/11/2026 (fin de la phase 1 : toutes les fonctionnalités F1 à F9 sont livrées et validées par qa-testeur). Ce document part de `PROMPT.md` et évolue avec les décisions prises
 (voir aussi « Choix faits » dans `ETAT_PROJET.md`).
 
 ## 1. Contexte
@@ -87,3 +87,11 @@ SEO Audit, AI SEO, Caveman, Find Skills, Diagram Design. Image-to-Code : URL à 
 | 1.5 | Textes, SEO Audit, AI SEO (seo-marketing) | `feat: textes et SEO` |
 | 1.6 | Audit, tests Playwright, corrections (qa-testeur, dev-frontend) | `fix: corrections QA` |
 | Fin | Vérification finale, README | `docs: vérification finale et README` |
+
+## 10. Décisions prises en cours de projet
+
+- Police d'affiche Big Shoulders (OFL) auto-hébergée ; texte en polices système.
+- Visuels abstraits Canvas Design (philosophie « Trajectoire ») en l'absence de photos.
+- QCM : 10 questions, grille équilibrée (29 points max par profil), départage Hybride > Force > Endurance > Mobilité.
+- Boutons en pilule (DESIGN.md) malgré la réserve d'anti-slop R-11 : à confirmer par le propriétaire.
+- Domaine placeholder `https://www.projet-hg.example` à remplacer avant la mise en ligne.
