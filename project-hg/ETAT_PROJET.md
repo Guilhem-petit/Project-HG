@@ -1,7 +1,7 @@
 # État du projet HG
 
 **Dernière mise à jour : 28/11/2026**
-**Commit : `feat: comptes, calendrier, profil (nom et photo) et chat avec le coach`**
+**Commit : `chore: activity.json n'est plus suivi par git`**
 Résumé : ajout de la page `pages/compte.html` (inscription, code à 6 chiffres reçu par mail,
 connexion, déconnexion) et d'un petit serveur Python sans dépendance, `serveur/serveur.py`.
 Un fichier par compte dans `serveur/donnees/utilisateurs/<email>.json`, mot de passe haché
@@ -129,6 +129,8 @@ et répond ; pastille de messages non lus sur l'avatar.
 - **Contact** : le sport est prérempli depuis le dernier résultat du QCM s'il existe.
 - **Contraste** : `--trait-fort` passe de `#5a606b` à `#767c89` (bordures de champs à 3,85:1 au minimum, vérifié avec le script d'antislop-human).
 - **Tokens** : `outils/dashboard/tokens.json` est régénéré par la status line et n'est plus suivi par git.
+- **Activité des agents** : `outils/dashboard/activity.json` est réécrit par les hooks à chaque tâche ; il n'est plus suivi par git
+  (sinon le hook pre-commit bloquait sur un simple horodatage). Il est recréé automatiquement s'il manque.
 - **Moniteur terminal** : `outils/moniteur.py` (Python standard, réutilise `.claude/statusline.js` pour les jauges).
   Il ne voit que l'activité des sessions Claude Code lancées sur la même machine.
 - **Thème clair (v2)** : fond blanc cassé `#f4f3ef`, sections `#ebeae5`, texte `#111111`, texte

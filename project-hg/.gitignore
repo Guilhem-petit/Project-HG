@@ -4,6 +4,7 @@ outils/dashboard/*.tmp
 .playwright-cli/
 __pycache__/
 outils/dashboard/tokens.json
+outils/dashboard/activity.json
 
 # Comptes utilisateurs (données personnelles) : jamais dans git
 serveur/donnees/
