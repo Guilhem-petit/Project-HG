@@ -55,7 +55,21 @@
       "tokens": 0,
       "statut": "termine",
       "agent_id": null
+    },
+    {
+      "id": "seo-1",
+      "agent": "seo-marketing",
+      "tache": "Textes, SEO Audit et AI SEO",
+      "niveau": "M",
+      "modele": "sonnet",
+      "effort": "medium",
+      "debut": "2026-11-28T11:15:17+00:00",
+      "fin": "2026-11-28T11:17:17+00:00",
+      "duree_ms": 120000,
+      "tokens": 141381,
+      "statut": "termine",
+      "agent_id": null
     }
   ],
-  "derniere_activite": "2026-11-28T11:14:57+00:00"
+  "derniere_activite": "2026-11-28T11:17:17+00:00"
 }

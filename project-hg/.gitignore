@@ -3,3 +3,4 @@ outils/dashboard/*.tmp
 .playwright/
 .playwright-cli/
 __pycache__/
+outils/dashboard/tokens.json

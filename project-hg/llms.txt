@@ -1,0 +1,15 @@
+# Projet HG
+
+> Site de coaching sportif en français (musculation et running) pour les gens qui reprennent le sport comme pour les sportifs qui préparent leur saison. L'entraînement s'adapte au profil d'athlète, à la morphologie et au sport pratiqué. Les guides sont en PDF, le coaching Explosivité se réserve par message. Les prix, liens d'achat et témoignages ne sont pas encore publiés.
+
+Les contenus sont des conseils d'entraînement, pas des conseils médicaux : consulter un médecin avant de reprendre le sport.
+
+## Pages
+
+- [Accueil](https://www.projet-hg.example/index.html): présentation du site, des 4 profils d'athlète, des guides, du coaching Explosivité et FAQ sur la reprise du sport.
+- [Le QCM « Quel athlète es-tu ? »](https://www.projet-hg.example/pages/quiz.html): 10 questions pour trouver son profil parmi Hybride, Mobilité, Force et Endurance, avec semaine d'entraînement et guide conseillés.
+- [Adapte ton entraînement à ton sport](https://www.projet-hg.example/pages/sports.html): pour le running, le football, le rugby, la natation, le basket, les sports de combat et le tennis, les qualités physiques prioritaires, les erreurs fréquentes et une semaine type.
+- [Morpho-anatomie](https://www.projet-hg.example/pages/morpho.html): variantes de squat, soulevé de terre, développé couché et traction selon la morphologie.
+- [Guides Sèche et Prise de masse](https://www.projet-hg.example/pages/guides.html): deux guides PDF (8 et 12 semaines) avec plan semaine par semaine et tableaux de suivi.
+- [Coaching Explosivité](https://www.projet-hg.example/pages/explosivite.html): bilan, plan et suivi pour produire sa force au bon moment, avec séances types en salle et hors salle (piste, terrain, piscine).
+- [Contact et réservation](https://www.projet-hg.example/pages/contact.html): formulaire pour poser une question ou réserver un coaching.

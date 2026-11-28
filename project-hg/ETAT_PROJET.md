@@ -1,16 +1,17 @@
 # État du projet HG
 
 **Dernière mise à jour : 28/11/2026**
-**Commit : `feat: ajoute les pages et le QCM`**
-Résumé : phase 1, étape 4 (dev-frontend). Les 7 pages sont en place avec un en-tête, un bandeau
-sport et un pied de page communs. Le QCM, l'outil morpho, les fiches sport et le formulaire de
-contact fonctionnent (vérifiés dans Chromium : aucune erreur console, aucun débordement à 375 et
-1280 px, email invalide refusé, profil renvoyé quelles que soient les réponses).
+**Commit : `feat: textes et SEO`**
+Résumé : phase 1, étape 5 (seo-marketing, niveau M). Textes relus avec antislop-copywriting,
+titles et descriptions réécrits, Open Graph et Twitter complets, 13 blocs JSON-LD (Organization,
+WebSite, FAQPage, Product, Service, WebApplication, BreadcrumbList), `robots.txt`, `sitemap.xml`,
+`llms.txt`, rapport dans `docs/seo/rapport-seo.md`. Contraste des bordures de champs relevé,
+README complet.
 
 ## Avancement global
 
-<!-- avancement: 22/24 -->
-`[██████████████████████░░] 92 %` (22 fonctionnalités terminées sur 24)
+<!-- avancement: 23/24 -->
+`[███████████████████████░] 96 %` (23 fonctionnalités terminées sur 24)
 
 ## ✅ Fonctionnalités terminées
 
@@ -36,10 +37,11 @@ contact fonctionnent (vérifiés dans Chromium : aucune erreur console, aucun d�
 20. **Guides et Explosivité** : `pages/guides.html`, `pages/explosivite.html`
 21. **Morpho-anatomie** : `pages/morpho.html`, `js/morpho.js`
 22. **Contact / Réservation** : `pages/contact.html`, `js/contact.js` (validation, erreurs sous les champs, confirmation)
+23. **SEO et citations IA** : balises de toutes les pages, JSON-LD, `robots.txt`, `sitemap.xml`, `llms.txt`, `docs/seo/rapport-seo.md`
 
 ## 🚧 En cours
 
-- Étape 5 : textes, SEO Audit, AI SEO (seo-marketing)
+- Étape 6 : audit qa-testeur (Web Design Guidelines, anti-slop, Playwright) et corrections
 
 ## ⏳ Reste à faire (par ordre de priorité)
 
@@ -126,6 +128,8 @@ contact fonctionnent (vérifiés dans Chromium : aucune erreur console, aucun d�
 - **Domaine** : les URL canoniques et Open Graph utilisent `https://www.projet-hg.example`
   (placeholder `DOMAINE`).
 - **Contact** : le sport est prérempli depuis le dernier résultat du QCM s'il existe.
+- **Contraste** : `--trait-fort` passe de `#5a606b` à `#767c89` (bordures de champs à 3,85:1 au minimum, vérifié avec le script d'antislop-human).
+- **Tokens** : `outils/dashboard/tokens.json` est régénéré par la status line et n'est plus suivi par git.
 - **QCM** : profil Force → guide Prise de masse ; Hybride → coaching Explosivité ; Endurance → page
   Sports ; Mobilité → guide Sèche. Égalité départagée dans l'ordre Hybride, Force, Endurance, Mobilité.
   La question du sport a 8 réponses (une par fiche sport). Durées : Sèche 8 semaines, Prise de masse 12.
@@ -145,7 +149,7 @@ contact fonctionnent (vérifiés dans Chromium : aucune erreur console, aucun d�
 - **Liens d'achat** : `LIEN_ACHAT_GUIDE_SECHE`, `LIEN_ACHAT_GUIDE_MASSE` (`pages/guides.html`, boutons `href="#LIEN_..."`)
 - **Témoignages** : `[TÉMOIGNAGE À VENIR 1]` à `3` (`index.html`), à remplacer par de vrais avis avec accord
 - **Email de contact** : `EMAIL_CONTACT` (`pages/contact.html`) ; envoi réel du formulaire à brancher (aucun backend)
-- **Domaine** : `https://www.projet-hg.example` dans les balises canonical et Open Graph de toutes les pages
+- **Domaine** : `https://www.projet-hg.example` dans les canonical, Open Graph, JSON-LD, `sitemap.xml`, `robots.txt` et `llms.txt` (bloquant avant la mise en ligne)
 - **Logo** : logo texte « PROJET HG » en attendant un vrai logo `[LOGO]`
 - **Photos** : aucune photo réelle ; visuels abstraits Canvas Design à la place
 

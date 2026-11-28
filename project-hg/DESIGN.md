@@ -16,7 +16,7 @@ colors:
   surface: "#15171b"       # cartes, panneaux
   surface-2: "#1e2127"     # champs, pistes de progression, survol
   trait: "#2a2e36"         # bordures fines (décoratives)
-  trait-fort: "#5a606b"    # bordures de champs (3:1 sur surface)
+  trait-fort: "#767c89"    # bordures de champs et contrôles (3,85:1 à 4,67:1, vérifié avec antislop-human)
   texte: "#f5f5f2"         # texte principal (18,6:1 sur fond)
   texte-doux: "#b4b8bf"    # texte secondaire (9,8:1 sur fond, 8,9:1 sur surface)
   accent: "#ff5a1f"        # orange vif : CTA, focus, éléments focaux (6,3:1 sur fond)

@@ -62,10 +62,10 @@
     th, td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--trait); vertical-align: top; }
     th { color: var(--texte-doux); font-weight: 600; }
     .table-defile { overflow-x: auto; }
-    .schemas { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); }
+    .schemas { display: grid; gap: 16px; grid-template-columns: 1fr; }
     .schemas figure { margin: 0; background: var(--surface); border: 1px solid var(--trait); border-radius: 12px; overflow: hidden; }
     .schemas figcaption { padding: 10px 14px; font-weight: 700; display: flex; justify-content: space-between; gap: 8px; }
-    .schemas iframe { width: 100%; height: 420px; border: 0; background: var(--fond); display: block; }
+    .schemas iframe { width: 100%; height: clamp(320px, 46vw, 560px); border: 0; background: var(--fond); display: block; }
     .vide { color: var(--texte-doux); font-style: italic; }
     .erreur { color: var(--rouge); }
     @media (prefers-reduced-motion: reduce) { .piste > div { transition: none; } }

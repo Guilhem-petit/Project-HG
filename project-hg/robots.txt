@@ -1,0 +1,7 @@
+# Domaine placeholder : remplacer par le vrai domaine avant la mise en ligne.
+User-agent: *
+Allow: /
+Disallow: /outils/
+Disallow: /docs/
+
+Sitemap: https://www.projet-hg.example/sitemap.xml

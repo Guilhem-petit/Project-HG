@@ -128,7 +128,7 @@ window.HG.quiz = {
       guide: {
         id: "seche",
         titre: "Guide Sèche",
-        raison: "Le Guide Sèche propose des séances complètes à charge modérée avec un bloc mobilité à chaque fois : le cadre idéal pour reprendre en douceur.",
+        raison: "Le Guide Sèche propose des séances complètes à charge modérée avec un bloc mobilité à chaque fois : un cadre simple pour reprendre en douceur.",
         lien: "guides.html#guide-seche"
       },
       cta: {
