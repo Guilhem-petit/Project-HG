@@ -1,11 +1,10 @@
 # État du projet HG
 
 **Dernière mise à jour : 28/11/2026**
-**Commit : `style: fond blanc cassé, moins éblouissant`**
-Résumé : à ta demande, le fond blanc pur devient un blanc légèrement grisé (`#f4f3ef`), les
-sections alternées un gris clair (`#ebeae5`). L'orange brûlé est un peu assombri (`#b13a0a`) pour
-rester lisible (AA) sur ces fonds. Visuels, tableau de bord et DESIGN.md suivent. Vérifié dans
-Chromium à 375 et 1280 px : aucune erreur console, aucun débordement.
+**Commit : `feat: moniteur des agents et des tokens dans le terminal`**
+Résumé : ajout de `outils/moniteur.py`, à lancer dans un second terminal à côté de Claude Code :
+jauges de tokens jour / semaine et activité de chaque agent en temps réel (rafraîchi toutes les
+2 secondes, données des hooks). Mode d'emploi dans le README.
 
 ## Avancement global
 
@@ -114,6 +113,8 @@ Chromium à 375 et 1280 px : aucune erreur console, aucun débordement.
 - **Contact** : le sport est prérempli depuis le dernier résultat du QCM s'il existe.
 - **Contraste** : `--trait-fort` passe de `#5a606b` à `#767c89` (bordures de champs à 3,85:1 au minimum, vérifié avec le script d'antislop-human).
 - **Tokens** : `outils/dashboard/tokens.json` est régénéré par la status line et n'est plus suivi par git.
+- **Moniteur terminal** : `outils/moniteur.py` (Python standard, réutilise `.claude/statusline.js` pour les jauges).
+  Il ne voit que l'activité des sessions Claude Code lancées sur la même machine.
 - **Thème clair (v2)** : fond blanc cassé `#f4f3ef`, sections `#ebeae5`, texte `#111111`, texte
   secondaire `#55595f`, accent `#b13a0a` avec texte blanc dessus, bordures de champs `#767b84` (contrastes vérifiés avec
   antislop-human). Les schémas de `docs/` restent en sombre (outils internes).

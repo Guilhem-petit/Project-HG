@@ -39,6 +39,23 @@ Pour que les agents de `.claude/agents/` et ces hooks soient actifs, ouvre Claud
 dossier** (`cd project-hg && claude`). Sans hooks, `outils/dashboard/journal-manuel.sh` permet
 d'inscrire une délégation à la main.
 
+## Suivre les agents et les tokens en direct dans le terminal
+
+Ouvre deux terminaux dans `project-hg/` :
+
+```bash
+claude
+```
+
+```bash
+python3 outils/moniteur.py
+```
+
+Le premier fait travailler Claude Code et ses agents, avec la barre de tokens en bas de l'écran.
+Le second affiche en continu (toutes les 2 secondes) les jauges jour / semaine, chaque agent
+(actif, en attente, inactif, tâche, niveau S/M/L, modèle, durée, tokens) et les dernières
+délégations. Ctrl+C pour le quitter.
+
 ## Modifier le contenu
 
 Le contenu sportif est séparé de la logique, dans `js/data/` :
