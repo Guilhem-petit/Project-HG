@@ -7,7 +7,7 @@ description: |
   d'affiche en capitales condensées, boutons en pilule, cartes plates sans ombre.
 sources:
   - "UI UX Pro Max : pattern Hero + preuve sociale + CTA, style Dark Mode (OLED), orange énergique"
-  - "Awesome DESIGN.md : design-md/nike (contraste typographique extrême, CTA pilule, cartes plates, une action principale par écran), inversé en fond sombre"
+  - "Awesome DESIGN.md : design-md/nike (contraste typographique extrême, CTA pilule, cartes plates, une action principale par écran), repris en version claire"
   - "Charte du projet v2 (demande du propriétaire, 28/11/2026) : fond blanc, texte noir, sobre et épuré ; un seul accent, titres gras"
 priorite: "DESIGN.md > anti-slop > Taste Skill et autres skills"
 

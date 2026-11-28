@@ -6,6 +6,7 @@ Résumé : à ta demande, le site passe en fond blanc et texte noir, rendu sobre
 L'accent devient un orange brûlé `#c2410c` (l'orange vif de la v1 n'avait pas assez de contraste
 sur blanc). DESIGN.md (v2), les visuels Canvas Design et le tableau de bord suivent. Vérifié dans
 Chromium à 375 et 1280 px : aucune erreur console, aucun débordement, contrastes AA.
+DESIGN.md : la source « nike » est notée « reprise en version claire ».
 
 ## Avancement global
 
