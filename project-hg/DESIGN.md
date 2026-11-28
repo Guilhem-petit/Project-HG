@@ -12,19 +12,19 @@ sources:
 priorite: "DESIGN.md > anti-slop > Taste Skill et autres skills"
 
 colors:
-  fond: "#ffffff"          # page
-  surface: "#f5f5f3"       # sections alternées, cartes sur fond blanc
-  surface-2: "#ececea"     # pistes de progression, survols
-  trait: "#e2e2df"         # bordures fines (décoratives)
-  trait-fort: "#767b84"    # bordures de champs et contrôles (4,25:1 sur blanc, 3,6:1 sur surface-2)
-  texte: "#111111"         # texte principal (18,9:1 sur blanc)
-  texte-doux: "#55595f"    # texte secondaire (7,1:1 sur blanc, 6,5:1 sur surface)
-  accent: "#c2410c"        # orange brûlé : CTA, focus, surtitres, éléments focaux (5,2:1 sur blanc)
-  accent-fort: "#9a3412"   # survol du CTA
-  sur-accent: "#ffffff"    # texte sur fond orange (5,2:1)
-  accent-teinte: "rgba(194,65,12,0.08)"
+  fond: "#f4f3ef"          # page : blanc cassé, moins éblouissant qu'un blanc pur
+  surface: "#ebeae5"       # sections alternées, fond des visuels
+  surface-2: "#e2e1dc"     # pistes de progression, survols
+  trait: "#d8d7d1"         # bordures fines (décoratives)
+  trait-fort: "#767b84"    # bordures de champs et contrôles (3,8:1 sur fond, 3,25:1 sur surface-2)
+  texte: "#111111"         # texte principal (17,0:1 sur fond)
+  texte-doux: "#55595f"    # texte secondaire (6,4:1 sur fond, 5,9:1 sur surface)
+  accent: "#b13a0a"        # orange brûlé : CTA, focus, surtitres, éléments focaux (5,4:1 sur fond, 5,0:1 sur surface)
+  accent-fort: "#8c2e08"   # survol du CTA
+  sur-accent: "#ffffff"    # texte sur fond orange (6,0:1)
+  accent-teinte: "rgba(177,58,10,0.08)"
   succes: "#15803d"        # validation de formulaire uniquement
-  erreur: "#b91c1c"        # erreurs de formulaire uniquement (6,5:1 sur blanc)
+  erreur: "#b91c1c"        # erreurs de formulaire uniquement (5,8:1 sur fond)
 
 typography:
   affiche:   { fontFamily: "Big Shoulders (auto-hébergée, OFL)", weight: 700, size: "clamp(3rem, 11vw, 8.5rem)", lineHeight: 0.88, transform: uppercase, letterSpacing: "-0.01em" }
@@ -51,20 +51,21 @@ autres skills** (Taste Skill, UI UX Pro Max…).
 ## 1. Intention
 
 Le site parle à quelqu'un qui reprend le sport comme à un athlète confirmé. Il doit donner envie
-de bouger sans crier. La page est **sobre et épurée** : fond blanc, texte noir, beaucoup d'espace,
+de bouger sans crier. La page est **sobre et épurée** : fond blanc cassé, texte noir, beaucoup d'espace,
 cartes plates. L'énergie vient de **deux choses seulement** : des titres d'affiche en capitales
 condensées, et un orange brûlé utilisé avec parcimonie.
 
 Version 2 (28/11/2026) : le propriétaire a remplacé le fond sombre par un fond blanc avec texte
-noir. Le site n'a qu'un thème (clair), vérifié en entier.
+noir, puis demandé un blanc légèrement grisé (`#f4f3ef`), moins éblouissant. Le site n'a qu'un
+thème (clair), vérifié en entier.
 
 ## 2. Couleurs
 
-- **Un seul accent : l'orange brûlé `#c2410c`.** Il sert au bouton principal, à l'anneau de focus,
+- **Un seul accent : l'orange brûlé `#b13a0a`.** Il sert au bouton principal, à l'anneau de focus,
   aux surtitres, à la barre de progression du QCM et à un seul élément focal par écran.
   En aplat, seulement pour le bloc « Adapte ton entraînement à ton sport » (le plus visible de
   l'accueil) et le bandeau sport, signature de la marque.
-- Texte sur orange : toujours blanc (`sur-accent`, 5,2:1). L'orange vif `#ff5a1f` de la v1 n'est
+- Texte sur orange : toujours blanc (`sur-accent`, 6,0:1). L'orange vif `#ff5a1f` de la v1 n'est
   plus utilisé : sur fond blanc il n'atteint pas le contraste AA pour du texte.
 - Le vert et le rouge ne servent qu'aux états de formulaire (validé / erreur), avec un texte en plus
   de la couleur.
@@ -123,7 +124,7 @@ noir. Le site n'a qu'un thème (clair), vérifié en entier.
   n'est choisi, avec `cursor: not-allowed`).
 
 ### Formulaire
-- Label visible au-dessus de chaque champ, champ fond blanc, bordure `trait-fort`, rayon 12 px,
+- Label visible au-dessus de chaque champ, champ fond `fond`, bordure `trait-fort`, rayon 12 px,
   hauteur 48 px. Focus : anneau orange 3 px.
 - Erreur : texte `erreur` sous le champ concerné, lié par `aria-describedby`, champ `aria-invalid`.
 
@@ -138,7 +139,7 @@ noir. Le site n'a qu'un thème (clair), vérifié en entier.
 - Philosophie des visuels Canvas Design : « **Trajectoire** ». Des tracés de mouvement (courbes de
   course, arcs de saut, lignes de vitesse) en noir et orange,
   composés comme des chronophotographies abstraites, avec une typographie d'affiche.
-  Version 2 : tracés noirs et orange brûlé sur fond blanc cassé `#f5f5f3`.
+  Version 2 : tracés noirs et orange brûlé sur le gris clair `surface` (`#ebeae5`).
 - Aucune légende sous les visuels. `alt` descriptif, `width` et `height` renseignés.
 
 ## 7. Mouvement

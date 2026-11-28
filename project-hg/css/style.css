@@ -1,6 +1,6 @@
 /* ==========================================================================
    Projet HG : feuille de style unique du site
-   Référence : DESIGN.md (fond blanc, texte noir, un seul accent orange brûlé, titres d'affiche).
+   Référence : DESIGN.md (fond blanc cassé, texte noir, un seul accent orange brûlé, titres d'affiche).
    Mobile-first ; ruptures à 768 px et 1024 px.
    ========================================================================== */
 
@@ -15,17 +15,17 @@
 
 /* --- Variables (tokens de DESIGN.md) ------------------------------------- */
 :root {
-  --fond: #ffffff;
-  --surface: #f5f5f3;
-  --surface-2: #ececea;
-  --trait: #e2e2df;
+  --fond: #f4f3ef;
+  --surface: #ebeae5;
+  --surface-2: #e2e1dc;
+  --trait: #d8d7d1;
   --trait-fort: #767b84;
   --texte: #111111;
   --texte-doux: #55595f;
-  --accent: #c2410c;
-  --accent-fort: #9a3412;
+  --accent: #b13a0a;
+  --accent-fort: #8c2e08;
   --sur-accent: #ffffff;
-  --accent-teinte: rgba(194, 65, 12, 0.08);
+  --accent-teinte: rgba(177, 58, 10, 0.08);
   --succes: #15803d;
   --erreur: #b91c1c;
 

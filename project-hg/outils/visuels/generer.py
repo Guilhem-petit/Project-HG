@@ -24,8 +24,8 @@ MONO = os.path.join(POLICES, "GeistMono-Regular.ttf")
 
 # Version claire (DESIGN.md v2) : fond blanc cassé, tracés noirs, accent orange brûlé.
 # BLANC garde son nom historique mais désigne l'encre des tracés (noir).
-FOND = (245, 245, 243)
-ORANGE = (194, 65, 12)
+FOND = (235, 234, 229)
+ORANGE = (177, 58, 10)
 BLANC = (17, 17, 17)
 ECHELLE = 3
 

@@ -1,12 +1,11 @@
 # État du projet HG
 
 **Dernière mise à jour : 28/11/2026**
-**Commit : `style: passe le site en fond blanc, sobre et épuré`**
-Résumé : à ta demande, le site passe en fond blanc et texte noir, rendu sobre et épuré.
-L'accent devient un orange brûlé `#c2410c` (l'orange vif de la v1 n'avait pas assez de contraste
-sur blanc). DESIGN.md (v2), les visuels Canvas Design et le tableau de bord suivent. Vérifié dans
-Chromium à 375 et 1280 px : aucune erreur console, aucun débordement, contrastes AA.
-DESIGN.md : la source « nike » est notée « reprise en version claire ».
+**Commit : `style: fond blanc cassé, moins éblouissant`**
+Résumé : à ta demande, le fond blanc pur devient un blanc légèrement grisé (`#f4f3ef`), les
+sections alternées un gris clair (`#ebeae5`). L'orange brûlé est un peu assombri (`#b13a0a`) pour
+rester lisible (AA) sur ces fonds. Visuels, tableau de bord et DESIGN.md suivent. Vérifié dans
+Chromium à 375 et 1280 px : aucune erreur console, aucun débordement.
 
 ## Avancement global
 
@@ -115,8 +114,8 @@ DESIGN.md : la source « nike » est notée « reprise en version claire ».
 - **Contact** : le sport est prérempli depuis le dernier résultat du QCM s'il existe.
 - **Contraste** : `--trait-fort` passe de `#5a606b` à `#767c89` (bordures de champs à 3,85:1 au minimum, vérifié avec le script d'antislop-human).
 - **Tokens** : `outils/dashboard/tokens.json` est régénéré par la status line et n'est plus suivi par git.
-- **Thème clair (v2)** : fond blanc, texte `#111111`, texte secondaire `#55595f`, accent `#c2410c`
-  avec texte blanc dessus, bordures de champs `#767b84` sur fond blanc (contrastes vérifiés avec
+- **Thème clair (v2)** : fond blanc cassé `#f4f3ef`, sections `#ebeae5`, texte `#111111`, texte
+  secondaire `#55595f`, accent `#b13a0a` avec texte blanc dessus, bordures de champs `#767b84` (contrastes vérifiés avec
   antislop-human). Les schémas de `docs/` restent en sombre (outils internes).
 - **Corrections QA** : en-tête opaque (le `backdrop-filter` rognait le menu mobile), lien du bandeau à
   44 px, tableaux de séances défilables au clavier (`role="region"`, `tabindex="0"`), `color-scheme: dark`,
